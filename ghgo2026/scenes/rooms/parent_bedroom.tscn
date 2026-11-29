@@ -1,76 +1,65 @@
 [gd_scene format=3 uid="uid://djn85cwfw380d"]
 
 [ext_resource type="Script" uid="uid://b4u0dgp0y53p6" path="res://scripts/rooms/room.gd" id="1_dymt4"]
-[ext_resource type="Texture2D" uid="uid://ckrq4ynuv5i03" path="res://assets/textures/rooms/living_room.webp" id="2_1y1r8"]
 [ext_resource type="PackedScene" uid="uid://10wjy22x0k12" path="res://scenes/rooms/window_view.tscn" id="2_fttc2"]
 [ext_resource type="Texture2D" uid="uid://d185n8adsjssb" path="res://assets/sprites/Animations/background/image3.png" id="3_23rnn"]
 [ext_resource type="Script" uid="uid://h2hcrihrr4pv" path="res://scripts/rooms/astral_light_2d.gd" id="3_db7fa"]
-[ext_resource type="Texture2D" uid="uid://dgtoibmm1aorh" path="res://assets/textures/rooms/living_room_light_panes.webp" id="3_y68l3"]
+[ext_resource type="Texture2D" uid="uid://do10jfpjheoy2" path="res://assets/textures/rooms/parents_room_light_mask.webp" id="3_y68l3"]
 [ext_resource type="Script" uid="uid://bco1cx2o1f3lt" path="res://scripts/interaction/astral_visibility.gd" id="4_1y1r8"]
 [ext_resource type="SpriteFrames" uid="uid://d0h845u6bektr" path="res://assets/sprites/Animations/frames/windows/leaves03_frames.tres" id="4_y68l3"]
-[ext_resource type="SpriteFrames" uid="uid://xts37pidwy5o" path="res://assets/sprites/Animations/frames/windows/leaves04_frames.tres" id="5_s6lrv"]
 [ext_resource type="PackedScene" uid="uid://rkutgkwxtwju" path="res://scenes/rooms/room_parent.tscn" id="6_1y1r8"]
+[ext_resource type="Texture2D" uid="uid://c2qhcxvygi3dk" path="res://assets/textures/rooms/parents_room.webp" id="6_23rnn"]
 [ext_resource type="Script" uid="uid://26eyobriow6j" path="res://scripts/rooms/room_spot.gd" id="7_jpf7g"]
 [ext_resource type="SpriteFrames" uid="uid://cat3yg2pfgcyb" path="res://assets/sprites/Animations/frames/mom/leanne_frames.tres" id="7_lgaq2"]
 [ext_resource type="Script" uid="uid://s44jyorguux" path="res://scripts/rooms/room_prop.gd" id="8_ubuay"]
+[ext_resource type="Texture2D" uid="uid://b7h52noie7uyr" path="res://assets/sprites/rooms/parents_bedroom/bedside_table.webp" id="9_8mxea"]
 [ext_resource type="Script" uid="uid://d2uq5ra7ypen1" path="res://scripts/rooms/room_hotspot.gd" id="9_jpf7g"]
 [ext_resource type="Resource" uid="uid://bpg8n3y2anpik" path="res://dialogue/puzzle_3.dialogue" id="9_lgaq2"]
 [ext_resource type="AudioStream" uid="uid://mx4vryx3viow" path="res://assets/audio/sfx/varied/pill_bottle.wav" id="10_crhs2"]
 [ext_resource type="Resource" uid="uid://dps2dkhdur8ec" path="res://dialogue/objects.dialogue" id="10_crvc2"]
+[ext_resource type="Texture2D" uid="uid://1tfmp5tyu3c0" path="res://assets/sprites/rooms/parents_bedroom/bed_headboard.webp" id="10_tacht"]
+[ext_resource type="Texture2D" uid="uid://diyuhfyw0eoar" path="res://assets/sprites/rooms/parents_bedroom/bed_awake.webp" id="11_7gdfw"]
+[ext_resource type="Texture2D" uid="uid://cj5lh23gfncn2" path="res://assets/sprites/rooms/parents_bedroom/bed_sleeping_bottom.webp" id="12_tnem0"]
+[ext_resource type="Texture2D" uid="uid://b5t2we81jvo7r" path="res://assets/sprites/rooms/parents_bedroom/bed_sleeping_top.webp" id="13_dfwn5"]
 [ext_resource type="Script" uid="uid://b76k2cuuruw1m" path="res://scripts/rooms/activity_sounds.gd" id="13_h4mvv"]
+[ext_resource type="Texture2D" uid="uid://lp3y74d1nwwl" path="res://assets/sprites/rooms/parents_bedroom/pill_bottle.webp" id="14_hvdqf"]
 [ext_resource type="AudioStream" uid="uid://bolr0ngsupdki" path="res://assets/audio/sfx/varied/Pin number 1.wav" id="14_m4iab"]
+[ext_resource type="Texture2D" uid="uid://cmpmvx82gk785" path="res://assets/sprites/rooms/parents_bedroom/glass_of_water.webp" id="15_h5en6"]
 [ext_resource type="AudioStream" uid="uid://bq5t1fvnrwydh" path="res://assets/audio/sfx/varied/Pin number 2.wav" id="15_ir5sm"]
+[ext_resource type="Texture2D" uid="uid://ylr1obagtlj6" path="res://assets/sprites/rooms/parents_bedroom/book_shelf.webp" id="16_iqijs"]
 [ext_resource type="AudioStream" uid="uid://dg5srhslowp7l" path="res://assets/audio/sfx/varied/Pin number 3.wav" id="16_j4kdq"]
+[ext_resource type="Texture2D" uid="uid://d0by3jbl5oqlm" path="res://assets/sprites/rooms/parents_bedroom/closet_safe.webp" id="17_66l8l"]
 [ext_resource type="AudioStream" uid="uid://5ksm87lmob2o" path="res://assets/audio/sfx/varied/Pin number 4.wav" id="17_fisxk"]
+[ext_resource type="Texture2D" uid="uid://c5prfgss7gu4m" path="res://assets/sprites/rooms/parents_bedroom/closet_door_closed.webp" id="18_cd5nx"]
 [ext_resource type="Texture2D" uid="uid://cb36ouwmoyceb" path="res://assets/textures/light_mask.webp" id="18_ir5sm"]
 [ext_resource type="Script" uid="uid://byaff13r4lxs2" path="res://scripts/rooms/room_light.gd" id="19_j4kdq"]
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_53m36"]
-
-[sub_resource type="Gradient" id="Gradient_8pl6i"]
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_8pl6i"]
-gradient = SubResource("Gradient_8pl6i")
+[ext_resource type="Texture2D" uid="uid://c1gnwiv8ko4fk" path="res://assets/sprites/rooms/parents_bedroom/closet_door_open.webp" id="19_j4y6t"]
 
 [node name="ParentBedroom" type="Node2D" unique_id=1374467056]
 script = ExtResource("1_dymt4")
 room_id = &"parent_bedroom"
 
 [node name="WindowView" parent="." unique_id=388747037 instance=ExtResource("2_fttc2")]
-position = Vector2(1036, 171)
+position = Vector2(3753.9998, 207.99998)
+scale = Vector2(0.64064777, 1.3756787)
 pane_mask = ExtResource("3_y68l3")
 
 [node name="Backdrop" parent="WindowView" index="0" unique_id=1525624591]
 texture = ExtResource("3_23rnn")
 
 [node name="Tree1" parent="WindowView" index="1" unique_id=1026848651]
-position = Vector2(172, 599)
+position = Vector2(203.88821, 605.6615)
 rotation = -1.579065
+scale = Vector2(0.9700221, 1.1243439)
 
 [node name="Tree2" parent="WindowView" index="2" unique_id=242444124]
-position = Vector2(-71, 62)
+position = Vector2(82.72934, 39.25337)
+scale = Vector2(1.5365486, 1)
 sprite_frames = ExtResource("4_y68l3")
-
-[node name="WindowView2" parent="." unique_id=2065648462 instance=ExtResource("2_fttc2")]
-position = Vector2(2479, 176)
-pane_mask = ExtResource("3_y68l3")
-patch_lights_actors = false
-
-[node name="Backdrop" parent="WindowView2" index="0" unique_id=1525624591]
-position = Vector2(-96, -12)
-flip_h = true
-
-[node name="Tree1" parent="WindowView2" index="1" unique_id=1026848651]
-position = Vector2(273, 398)
-rotation = -0.053069115
-sprite_frames = ExtResource("5_s6lrv")
-
-[node name="Tree2" parent="WindowView2" index="2" unique_id=242444124]
-position = Vector2(-31, 74)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=2045962123]
 scale = Vector2(2, 2)
-texture = ExtResource("2_1y1r8")
+texture = ExtResource("6_23rnn")
 centered = false
 
 [node name="AstralLight" type="DirectionalLight2D" parent="." unique_id=1681639418]
@@ -81,7 +70,7 @@ script = ExtResource("3_db7fa")
 
 [node name="AstralBackground" type="Sprite2D" parent="." unique_id=928275133]
 scale = Vector2(2, 2)
-texture = ExtResource("2_1y1r8")
+texture = ExtResource("6_23rnn")
 centered = false
 
 [node name="Node" type="Node" parent="AstralBackground" unique_id=1658040930]
@@ -90,10 +79,67 @@ script = ExtResource("4_1y1r8")
 [node name="BackProps" type="Node2D" parent="." unique_id=1912370079]
 z_index = 10
 
+[node name="BedsideTable" type="Sprite2D" parent="BackProps" unique_id=855732908]
+position = Vector2(3124.5, 930.49994)
+scale = Vector2(0.28203434, 0.28449965)
+texture = ExtResource("9_8mxea")
+
+[node name="Bed" type="Node2D" parent="BackProps" unique_id=1352236048]
+
+[node name="BedHeadboard" type="Sprite2D" parent="BackProps/Bed" unique_id=1586086374]
+position = Vector2(2083, 651)
+scale = Vector2(0.5284017, 0.5361781)
+texture = ExtResource("10_tacht")
+
+[node name="BedAwake" type="Sprite2D" parent="BackProps/Bed" unique_id=1323453936]
+position = Vector2(2154, 904.00006)
+scale = Vector2(0.53259814, 0.4911243)
+texture = ExtResource("11_7gdfw")
+
+[node name="BedAsleepBottom" type="Sprite2D" parent="BackProps/Bed" unique_id=568810055]
+visible = false
+position = Vector2(1809.9999, 629)
+scale = Vector2(0.5390853, 0.52884614)
+texture = ExtResource("12_tnem0")
+
+[node name="BedAsleepTop" type="Sprite2D" parent="BackProps/Bed" unique_id=604235024]
+visible = false
+position = Vector2(2166, 922.99036)
+scale = Vector2(0.5390853, 0.49338347)
+texture = ExtResource("13_dfwn5")
+
 [node name="PillBottle" type="Sprite2D" parent="BackProps" unique_id=1232314537]
-position = Vector2(2728, 479.99994)
-scale = Vector2(105.00034, 185.49995)
-texture = SubResource("CanvasTexture_53m36")
+position = Vector2(3071, 689)
+scale = Vector2(0.0616105, 0.06161051)
+texture = ExtResource("14_hvdqf")
+
+[node name="GlassOfWater" type="Sprite2D" parent="BackProps" unique_id=1086029140]
+position = Vector2(3161, 680.00006)
+scale = Vector2(0.064147696, 0.06843406)
+texture = ExtResource("15_h5en6")
+
+[node name="Closet" type="Node2D" parent="BackProps" unique_id=336852086]
+
+[node name="ClosetInside" type="Sprite2D" parent="BackProps/Closet" unique_id=425069415]
+position = Vector2(871, 672.5)
+scale = Vector2(0.530955, 0.53262407)
+texture = ExtResource("16_iqijs")
+
+[node name="GunSafe" type="Sprite2D" parent="BackProps/Closet" unique_id=813110056]
+position = Vector2(848.5, 920.00006)
+scale = Vector2(0.14363275, 0.15270565)
+texture = ExtResource("17_66l8l")
+
+[node name="ClosetDoorClosed" type="Sprite2D" parent="BackProps/Closet" unique_id=1194358856]
+position = Vector2(868, 681)
+scale = Vector2(0.38654009, 0.37559682)
+texture = ExtResource("18_cd5nx")
+
+[node name="ClosetDoorOpen" type="Sprite2D" parent="BackProps/Closet" unique_id=266474754]
+visible = false
+position = Vector2(514.6915, 720.56104)
+scale = Vector2(0.43556082, 0.44479054)
+texture = ExtResource("19_j4y6t")
 
 [node name="Actors" type="Node2D" parent="." unique_id=843174555]
 z_index = 20
@@ -112,20 +158,15 @@ spots = NodePath("../../RoomSpots")
 [node name="FrontProps" type="Node2D" parent="." unique_id=373642652]
 z_index = 30
 
-[node name="TestCounter" type="Sprite2D" parent="FrontProps" unique_id=855732908]
-position = Vector2(2819.9998, 755)
-scale = Vector2(1.5206714, 375.5938)
-texture = SubResource("GradientTexture1D_8pl6i")
-
 [node name="RoomSpots" type="Node2D" parent="." unique_id=1505264964]
 
 [node name="OpeningSafe" type="Marker2D" parent="RoomSpots" unique_id=1202598024]
-position = Vector2(473, 974)
+position = Vector2(780, 1073)
 script = ExtResource("7_jpf7g")
 facing = 1
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
-position = Vector2(2441, 963)
+position = Vector2(1778, 923)
 script = ExtResource("7_jpf7g")
 facing = 1
 also_for = Array[StringName]([&"reading_and_then_sleeping"])
@@ -134,12 +175,12 @@ night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
-position = Vector2(480, 970)
+position = Vector2(777, 1071)
 script = ExtResource("7_jpf7g")
 facing = 1
 
 [node name="FightGunLeanne" type="Marker2D" parent="RoomSpots" unique_id=951712411]
-position = Vector2(1036, 974)
+position = Vector2(1220, 1080)
 script = ExtResource("7_jpf7g")
 facing = 2
 
@@ -168,51 +209,23 @@ near_miss_sound = ExtResource("10_crhs2")
 prompt_text = "Nudge"
 from_stage = 3
 
+[node name="OutlineShape" type="Polygon2D" parent="Hotspots/PillBottleProp" unique_id=1730550273]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(3059, 644, 3082, 644, 3084, 651, 3089, 651, 3093, 654, 3093, 659, 3095, 663, 3095, 665, 3092, 666, 3092, 720, 3093, 723, 3093, 726, 3089, 730, 3083, 733, 3071, 734, 3061, 734, 3054, 731, 3051, 729, 3049, 728, 3049, 679, 3048, 677, 3048, 666, 3046, 665, 3046, 661, 3048, 659, 3050, 653, 3056, 651)
+
 [node name="GunSafe" type="TextureButton" parent="Hotspots" unique_id=1681047351]
-offset_left = 24.0
-offset_top = 768.0
-offset_right = 295.0
-offset_bottom = 1026.0
+offset_left = 705.0
+offset_top = 819.0
+offset_right = 992.0
+offset_bottom = 1023.0
 script = ExtResource("9_jpf7g")
 prompt_text = "Look at safe"
 observe_dialogue = ExtResource("10_crvc2")
 observe_cue = "gun_safe"
 
-[node name="TEMP_LABELS" type="Node2D" parent="." unique_id=1443488040]
-z_index = 100
-
-[node name="SAFE_LABEL" type="Label" parent="TEMP_LABELS" unique_id=821514429]
-offset_left = -25.0
-offset_top = 918.0
-offset_right = 317.0
-offset_bottom = 1017.0
-theme_override_font_sizes/font_size = 48
-text = "GUN
-SAFE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BEDSIDE_TABLE_LABEL" type="Label" parent="TEMP_LABELS" unique_id=125391871]
-offset_left = 2522.0
-offset_top = 638.0
-offset_right = 2954.0
-offset_bottom = 737.0
-theme_override_font_sizes/font_size = 48
-text = "BEDSIDE
-TABLE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PILL_BOTTLE_LABEL" type="Label" parent="TEMP_LABELS" unique_id=1761761839]
-offset_left = 2514.0
-offset_top = 465.0
-offset_right = 2946.0
-offset_bottom = 513.0
-theme_override_font_sizes/font_size = 48
-text = "PILL
-BOTTLE"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="OutlineShape" type="Polygon2D" parent="Hotspots/GunSafe" unique_id=930269447]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(65, 1, 285, 1, 288, 183, 246, 201, -1, 203, 0, 26)
 
 [node name="SafePins" type="Node" parent="." unique_id=1610032624]
 script = ExtResource("13_h4mvv")
@@ -231,4 +244,3 @@ script = ExtResource("19_j4kdq")
 lit_hours = Vector2(17, 23.5)
 
 [editable path="WindowView"]
-[editable path="WindowView2"]
