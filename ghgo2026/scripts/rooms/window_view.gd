@@ -141,8 +141,21 @@ func _default_sky() -> Gradient:
 	var night := Color(0.04, 0.06, 0.13)
 	var day := Color(0.62, 0.78, 0.95)
 	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.29, 0.4, 0.65, 0.75, 0.79, 1.0])
-	gradient.colors = PackedColorArray([night, night, Color(0.95, 0.6, 0.45), day, day, Color(0.95, 0.5, 0.38), night, night])
+	var morning := Color(0.7, 0.86, 1.0)
+	gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.28, 0.31, 0.4, 0.65, 0.75, 0.79, 1.0])
+	gradient.colors = PackedColorArray(
+		[
+			night,
+			night,
+			Color(0.95, 0.65, 0.55),
+			morning,
+			day,
+			day,
+			Color(0.95, 0.5, 0.38),
+			night,
+			night
+		]
+	)
 	return gradient
 
 func _process(_delta: float) -> void:
