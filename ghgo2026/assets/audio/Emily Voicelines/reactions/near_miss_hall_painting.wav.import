@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dctw04j721ksd"
-path="res://.godot/imported/near_miss_hall_painting.wav-be755eb3f43b7d5ef7bcbc5054d15c3f.sample"
+uid="uid://b5ujysa86k3t"
+path="res://.godot/imported/near_miss_hall_painting2.wav-7fc8c33e76b879b0cd5a2232dd9bd826.sample"
 
 [deps]
 
-source_file="res://assets/audio/Emily Voicelines/reactions/near_miss_hall_painting.wav"
-dest_files=["res://.godot/imported/near_miss_hall_painting.wav-be755eb3f43b7d5ef7bcbc5054d15c3f.sample"]
+source_file="res://assets/audio/Emily Voicelines/reactions/near_miss_hall_painting2.wav"
+dest_files=["res://.godot/imported/near_miss_hall_painting2.wav-7fc8c33e76b879b0cd5a2232dd9bd826.sample"]
 
 [params]
 
