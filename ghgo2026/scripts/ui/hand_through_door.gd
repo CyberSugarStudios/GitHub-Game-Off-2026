@@ -1,6 +1,8 @@
 class_name HandThroughDoor
 extends CanvasLayer
 
+const DESIGN_SIZE := Vector2(800.0, 450.0)
+
 @export var hold_seconds: float = 0.5
 @export var fade_seconds: float = 0.4
 @export var handle_frame: int = 33
@@ -12,6 +14,16 @@ extends CanvasLayer
 
 func _ready() -> void:
 	hand.frame_changed.connect(_on_hand_frame)
+	get_viewport().size_changed.connect(_fit_root)
+	_fit_root()
+
+func _fit_root() -> void:
+	var screen := get_viewport().get_visible_rect().size
+	var cover := maxf(screen.x / DESIGN_SIZE.x, screen.y / DESIGN_SIZE.y)
+	root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	root.size = DESIGN_SIZE
+	root.scale = Vector2.ONE * cover
+	root.position = (screen - DESIGN_SIZE * cover) * 0.5
 
 func _on_hand_frame() -> void:
 	if hand.frame >= handle_frame and not handle.visible:
