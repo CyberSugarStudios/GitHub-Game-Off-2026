@@ -27,6 +27,7 @@ enum Anim { NONE, WOBBLE, TIP_OVER, FLICKER, FALL }
 @export var done_reveal: CanvasItem
 @export var fall_distance: float = 300.0
 @export var fall_degrees: float = 25.0
+@export var sound_volume_db: float = 0.0
 @export var fit_to_art: bool = true
 @export var art_always_visible: bool = false
 @export var active_texture: Texture2D
@@ -47,6 +48,7 @@ var _done_shown := false
 var _tipped := false
 var _base_texture: Texture2D
 var _art_gone := false
+var _anim_tween: Tween
 
 func _ready() -> void:
 	realm = InteractionRules.Realm.ASTRAL_ONLY
@@ -67,6 +69,7 @@ func _ready() -> void:
 		done_reveal.visible = false
 	_sound = AudioStreamPlayer.new()
 	_sound.bus = &"SFX"
+	_sound.volume_db = sound_volume_db
 	add_child(_sound)
 	Events.power_used.connect(_on_power_used)
 	GameState.flag_set.connect(_on_flag_set)
@@ -141,7 +144,8 @@ func _on_flag_set(id: StringName) -> void:
 		return
 	_done_shown = true
 	await _animate(success_anim, false)
-	_show_done()
+	if _done_shown:
+		_show_done()
 
 func _show_done() -> void:
 	if done_reveal:
@@ -154,6 +158,8 @@ func _on_flag_cleared(id: StringName) -> void:
 	if id != done_flag or not _done_shown:
 		return
 	_done_shown = false
+	if _anim_tween:
+		_anim_tween.kill()
 	if art:
 		art.position = _rest_position
 		art.rotation = _rest_rotation
@@ -224,7 +230,10 @@ func _animate(anim: Anim, instant: bool) -> void:
 	if anim == Anim.TIP_OVER or anim == Anim.FALL:
 		_tipped = true
 		_update_art()
+	if _anim_tween:
+		_anim_tween.kill()
 	var tween := create_tween()
+	_anim_tween = tween
 	match anim:
 		Anim.WOBBLE:
 			for degrees in [8.0, -6.0, 3.0, 0.0]:

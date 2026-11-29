@@ -19,6 +19,7 @@ const UNLOCK_SOUNDS: Array[AudioStream] = [
 const CLICK_AT := 3.15
 const RING_OUT_SECONDS := 1.05
 const FAIL_FADE_SECONDS := 0.2
+const UNLOCK_DB := -8.0
 
 var door_id: StringName
 var lock_bars := 0
@@ -116,7 +117,7 @@ func _play_sound() -> void:
 	var fill_seconds := (lock_bars - progress) / transfer_rate
 	if _sound_fade:
 		_sound_fade.kill()
-	_sound.volume_db = 0.0
+	_sound.volume_db = UNLOCK_DB
 	_sound.stream = UNLOCK_SOUNDS.pick_random()
 	_sound.play(maxf(CLICK_AT - fill_seconds, 0.0))
 

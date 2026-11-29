@@ -18,6 +18,7 @@ const STAGED_PARENTS: Array[String] = ["leanne", "david"]
 @export var min_line_time: float = 1.5
 @export var interruptible_prefixes: Array[String] = ["near_miss", "creature_"]
 @export var queue_seconds: float = 6.0
+@export var closed_rooms: Array[StringName] = [&"garage"]
 
 @export_group("Soft Voices")
 @export var soft_voices: Dictionary[String, float] = {"p3_david_passed_out": -8.0}
@@ -107,10 +108,10 @@ func _play_line(line: DialogueLine, my_id: int) -> void:
 	_speaker = null if (_frozen or line.has_tag("thought")) else _find_speaker(line.character)
 	
 	var voice := _load_voice(line)
+	_apply_bus()
 	if voice:
 		_time_left = voice.get_length() + gap_after_line
 		if _speaker:
-			_speaker.set_muffled(GameState.is_in_room() and not _in_same_room(line.character))
 			_speaker.voice.stream = voice
 			_soften(_speaker.voice, voice)
 			_speaker.voice.play()
@@ -136,6 +137,7 @@ func _process(delta: float) -> void:
 	if not _running:
 		return
 	_time_left -= delta
+	_apply_bus()
 	_update_subtitle()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -320,6 +322,22 @@ func _get_clarity() -> float:
 		return 1.0
 	var distance := camera.global_position.distance_to(_speaker.global_position)
 	return clampf(inverse_lerp(lost_distance, clear_distance, distance), 0.0, 1.0)
+
+func _apply_bus() -> void:
+	if _line == null:
+		return
+	if is_instance_valid(_speaker):
+		_speaker.set_muffle(1 if GameState.is_in_room() and not _in_same_room(_line.character) else 0)
+	else:
+		flat_voice.bus = _flat_bus(_line)
+
+func _flat_bus(line: DialogueLine) -> StringName:
+	if not _through_wall(line):
+		return &"Voices"
+	var parent_id := StringName(line.character.to_lower())
+	if GameState.is_in_room() or GameState.get_parent_location(parent_id) in closed_rooms:
+		return Speaker.muffled_bus()
+	return Speaker.doorway_bus()
 
 func _through_wall(line: DialogueLine) -> bool:
 	if _frozen or line.has_tag("thought"):

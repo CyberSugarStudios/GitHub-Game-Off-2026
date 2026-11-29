@@ -41,6 +41,9 @@ var _target := Vector2.ZERO
 var _walking := false
 var _shown_pose := ""
 var _pose_offset := Vector2.ZERO
+var _snap_target := Vector2.ZERO
+var _snap_after := false
+var _last_pose_id: StringName
 var _room: Room
 var _steps: AudioStreamPlayer
 var _walked := 0.0
@@ -99,14 +102,23 @@ func _refresh(walk_in: bool) -> void:
 	if not visible:
 		_walking = false
 		return
-	_target = _spot(_pose_spot_id(GameState.get_parent_activity(parent_id)), _spot(&"default", position))
-	if not walk_in:
+	var pose_id := _pose_spot_id(GameState.get_parent_activity(parent_id))
+	_target = _spot(pose_id, _spot(&"default", position))
+	_snap_after = false
+	var approach := _approach_for(pose_id)
+	var same_approach := approach != null and was_here and _approach_for(_last_pose_id) == approach
+	_last_pose_id = pose_id
+	if not walk_in or same_approach:
 		position = _target
 		_walking = false
 		_stand()
 		return
 	if not was_here:
 		position = _spot(&"door", position)
+	if approach and position.distance_to(_target) > 1.0:
+		_snap_target = _target
+		_snap_after = true
+		_target = (get_parent() as Node2D).to_local(approach.global_position)
 	_walking = position.distance_to(_target) > 1.0
 	_walked = step_stride * 0.5
 	if _walking:
@@ -129,6 +141,10 @@ func _process(delta: float) -> void:
 	var step := walk_speed * GameClock.world_speed * delta
 	if to_target.length() <= step:
 		position = _target
+		if _snap_after:
+			_snap_after = false
+			_target = _snap_target
+			position = _target
 		_walking = false
 		_stand()
 		arrived.emit()
@@ -227,6 +243,7 @@ func is_walking() -> bool:
 	return _walking
 
 func walk_to(spot_name: StringName) -> void:
+	_snap_after = false
 	_target = _spot(spot_name, position)
 	_walking = position.distance_to(_target) > 1.0
 	if not _walking:
@@ -253,6 +270,10 @@ func _pose_spot_id(activity: StringName) -> StringName:
 	if spot is RoomSpot and String((spot as RoomSpot).animation).contains("sleep") and GameState.is_kept_awake(parent_id):
 		return fallback_spot
 	return activity
+
+func _approach_for(spot_id: StringName) -> Node2D:
+	var spot := _spot_node(spot_id)
+	return (spot as RoomSpot).approach if spot is RoomSpot else null
 
 func _pose_key() -> String:
 	return "%s %s" % [_pose_spot_id(GameState.get_parent_activity(parent_id)), GameState.is_kept_awake(parent_id)]

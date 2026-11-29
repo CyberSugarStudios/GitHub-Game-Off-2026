@@ -14,6 +14,7 @@ const THOUGHT_BED_FADE := 0.8
 	&"david": &"thermostat"
 }
 @export var chill_minutes: int = 15
+@export var chill_awake_after: int = 20
 @export var conversation_player: ConversationPlayer
 @export var night_hours := Vector2(23.0, 6.0)
 
@@ -53,7 +54,7 @@ func _on_power_used(power_id: StringName, parent_id: StringName) -> void:
 			var bark := "%s_chilled" % parent_id
 			if _has_cue(BARKS, bark):
 				Events.conversation_requested.emit(BARKS, bark, false)
-			GameState.keep_awake(parent_id, chill_minutes)
+			GameState.keep_awake(parent_id, chill_minutes + chill_awake_after)
 			var destination: StringName = chill_destinations.get(parent_id, &"")
 			if destination != &"" and household:
 				household.send(parent_id, destination, chill_minutes)
