@@ -139,13 +139,18 @@ func _find_room() -> Room:
 	return node as Room
 
 func _default_sky() -> Gradient:
-	var night := Color(0.06, 0.09, 0.22)
-	var sunrise := Color(1.0, 0.85, 0.45)
-	var day := Color(0.6, 0.82, 1.0)
-	var sunset := Color(1.0, 0.5, 0.2)
+	var navy := Color("#0f1738ff")
+	var purple := Color("#33245aff")
+	var pink := Color("#992f7eff")
+	var orange := Color("#ff8033ff")
+	var yellow := Color("#fed58fff")
+	var brightYellow := Color("#fcfee1ff")
+	var lightBlue := Color("#c9fdfcff")
+	var blue := Color("#6acceeff")
+	var brightBlue := Color("#02b0fcff")
 	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.28, 0.33, 0.7, 0.75, 0.79, 1.0])
-	gradient.colors = PackedColorArray([night, night, sunrise, day, day, sunset, night, night])
+	gradient.offsets = PackedFloat32Array([0.0, 0.06, 0.12, 0.18, 0.24, 0.29, 0.35, 0.41, 0.47, 0.53, 0.59, 0.65, 0.71, 0.76, 0.82, 0.88, 0.94, 1.0])
+	gradient.colors = PackedColorArray([navy, purple, pink, orange, yellow, brightYellow, lightBlue, blue, brightBlue])
 	return gradient
 
 func _process(_delta: float) -> void:
