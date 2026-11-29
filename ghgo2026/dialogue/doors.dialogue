@@ -1,7 +1,7 @@
 # any door
 ~ locked
-% Emily: It won't open. [#thought]
 % Emily: I'm not ready to go in there yet. [#thought]
+% Emily: It won't open. [#thought]
 => END
 
 # x_locked for specific doors
