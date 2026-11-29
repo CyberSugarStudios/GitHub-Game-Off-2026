@@ -102,15 +102,15 @@ texture = ExtResource("11_7gdfw")
 
 [node name="BedAsleepBottom" type="Sprite2D" parent="BackProps/Bed" unique_id=568810055]
 visible = false
-position = Vector2(1809.9999, 629)
+position = Vector2(2013.9999, 677)
 scale = Vector2(0.5390853, 0.52884614)
 texture = ExtResource("12_tnem0")
 
 [node name="BedAsleepTop" type="Sprite2D" parent="BackProps/Bed" unique_id=604235024]
 visible = false
 z_index = 15
-position = Vector2(2166, 922.99036)
-scale = Vector2(0.5390853, 0.49338347)
+position = Vector2(2317.5, 926.5)
+scale = Vector2(0.69091785, 0.6322981)
 texture = ExtResource("13_dfwn5")
 
 [node name="PillBottle" type="Sprite2D" parent="BackProps" unique_id=1232314537]
@@ -174,14 +174,14 @@ facing = 1
 night_offset = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
-position = Vector2(2383, 779)
+position = Vector2(2337, 842)
 script = ExtResource("7_jpf7g")
 facing = 1
 also_for = Array[StringName]([&"reading_and_then_sleeping"])
 animation = &"reading"
 night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
-night_offset = Vector2(-40, 183)
+night_offset = Vector2(7.355, 900)
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
 position = Vector2(846, 1071)
