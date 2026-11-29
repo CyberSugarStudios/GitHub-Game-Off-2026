@@ -504,6 +504,7 @@ func _p3_try_night() -> bool:
 	Music.duck(true, p3_fight_music_fade, p3_fight_music_db)
 	var mom_in_bed := GameState.get_parent_location(MOM) == &"parent_bedroom"
 	if mom_in_bed:
+		GameState.keep_awake(MOM, p3_mom_awake_minutes)
 		Events.parents_staged.emit(MOM, &"fight_gun_leanne")
 	await say_fight("p3_safe_fight", PUZZLE_3)
 	if mom_in_bed:

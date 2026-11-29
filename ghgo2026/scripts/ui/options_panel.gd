@@ -18,6 +18,7 @@ const TEST_TAP := preload("res://assets/audio/sfx/footsteps/leanne_steps.tres")
 const TAP_GAP_MS := 200
 const HOLD_MS := 1500
 const PREVIEW_FADE := 0.6
+const ASIDE_FADE := 0.15
 const CONTROLS_GUIDE := preload("res://scenes/ui/controls_guide.tscn")
 
 @export var section_layout: SectionLayout = SectionLayout.COLUMNS
@@ -31,6 +32,7 @@ const CONTROLS_GUIDE := preload("res://scenes/ui/controls_guide.tscn")
 var _players: Dictionary[StringName, AudioStreamPlayer] = {}
 var _fades: Dictionary[StringName, Tween] = {}
 var _hold_until: Dictionary[StringName, int] = {}
+var _aside := false
 var _last_tap_ms := 0
 var _seen_tabs: Dictionary[int, bool] = {}
 
@@ -147,6 +149,7 @@ func _play_test_sound(bus: StringName) -> void:
 		return
 	if bus == &"Music" and Music.current_stream() == stream:
 		return
+	_silence_others(bus)
 	var player := _player_for(bus)
 	_hold_until[bus] = Time.get_ticks_msec() + HOLD_MS
 	set_process(true)
@@ -154,12 +157,19 @@ func _play_test_sound(bus: StringName) -> void:
 		_fades[bus].kill()
 		_fades.erase(bus)
 	player.volume_linear = 1.0
+	if not _aside:
+		_aside = true
+		Music.step_aside(true, ASIDE_FADE)
 	if player.playing:
 		return
 	player.stream = stream
 	player.play()
-	if bus == &"Music":
-		Music.step_aside(true)
+
+func _silence_others(bus: StringName) -> void:
+	for other: StringName in _hold_until.keys():
+		if other != bus:
+			_hold_until.erase(other)
+			_fade_out(other, ASIDE_FADE)
 
 func _tap(bus: StringName) -> void:
 	var now := Time.get_ticks_msec()
@@ -188,19 +198,20 @@ func _process(_delta: float) -> void:
 		if now >= _hold_until[bus]:
 			_hold_until.erase(bus)
 			_fade_out(bus)
+	if _hold_until.is_empty() and _aside:
+		_aside = false
+		Music.step_aside(false)
 	set_process(not _hold_until.is_empty())
 
-func _fade_out(bus: StringName) -> void:
+func _fade_out(bus: StringName, seconds: float = PREVIEW_FADE) -> void:
 	var player: AudioStreamPlayer = _players.get(bus)
 	if is_instance_valid(player) and player.playing:
 		var tween := create_tween()
-		tween.tween_property(player, "volume_linear", 0.0, PREVIEW_FADE)
+		tween.tween_property(player, "volume_linear", 0.0, seconds)
 		tween.tween_callback(player.stop)
 		_fades[bus] = tween
-	if bus == &"Music":
-		Music.step_aside(false)
 
 func _exit_tree() -> void:
-	if _hold_until.has(&"Music"):
+	if _aside:
 		Music.step_aside(false)
 #endregion

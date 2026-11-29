@@ -2,6 +2,7 @@ class_name DayNight
 extends Node
 
 const PALETTE := preload("res://resources/day_night_palette.tres")
+const LIGHT_FLOOR := 0.0001
 
 @export var sun: DirectionalLight3D
 @export var world_environment: WorldEnvironment
@@ -39,6 +40,7 @@ const PALETTE := preload("res://resources/day_night_palette.tres")
 static var astral_amount := 0.0
 static var lamp_level := 0.0
 
+var _lamps_were_on := false
 var _astral := 0.0
 var _astral_light_energy: Dictionary[Light3D, float] = {}
 var _preview := 0.0
@@ -49,6 +51,9 @@ func _ready() -> void:
 	_astral = 1.0 if GameState.in_astral else 0.0
 	astral_amount = _astral
 	
+	for light in astral_only_lights + hall_lamps + lamp_glows:
+		if is_instance_valid(light):
+			light.visible = true
 	for light in astral_only_lights:
 		if is_instance_valid(light):
 			_astral_light_energy[light] = light.light_energy
@@ -96,22 +101,22 @@ func _process(delta: float) -> void:
 		environment.fog_density = astral_fog_density * _astral
 	
 	var lamps_on := lamps_in_living_plane and _in_lamp_hours(t * 24.0) and daylight < lamp_daylight_cutoff
+	if lamps_on != _lamps_were_on:
+		_lamps_were_on = lamps_on
+		Playtest.note("hall lamps on" if lamps_on else "hall lamps off")
 	lamp_level = move_toward(lamp_level, 1.0 if lamps_on else 0.0, delta / maxf(lamp_switch_seconds, 0.01))
 	var energy := lerpf(lamp_level * max_lamp_energy, astral_lamp_energy, _astral)
 	var color := lamp_color.lerp(astral_lamp_color, _astral)
 	for lamp in hall_lamps:
 		if is_instance_valid(lamp):
-			lamp.light_energy = energy
+			lamp.light_energy = maxf(energy, LIGHT_FLOOR)
 			lamp.light_color = color
-			lamp.visible = energy > 0.001
 	for glow in lamp_glows:
 		if is_instance_valid(glow):
-			glow.light_energy = _glow_energy.get(glow, 1.0) * lamp_level * living
-			glow.visible = glow.light_energy > 0.001
+			glow.light_energy = maxf(_glow_energy.get(glow, 1.0) * lamp_level * living, LIGHT_FLOOR)
 	for light in astral_only_lights:
 		if is_instance_valid(light):
-			light.light_energy = _astral_light_energy.get(light, 1.0) * _astral
-			light.visible = _astral > 0.001
+			light.light_energy = maxf(_astral_light_energy.get(light, 1.0) * _astral, LIGHT_FLOOR)
 
 func _in_lamp_hours(hour: float) -> bool:
 	for span in lamp_hours:
