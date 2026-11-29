@@ -116,7 +116,6 @@ func _play_line(line: DialogueLine, my_id: int) -> void:
 			_soften(_speaker.voice, voice)
 			_speaker.voice.play()
 		else:
-			flat_voice.bus = Speaker.muffled_bus() if _through_wall(line) else &"Voices"
 			flat_voice.stream = voice
 			_soften(flat_voice, voice)
 			flat_voice.play()
