@@ -80,11 +80,12 @@ script = ExtResource("4_1y1r8")
 z_index = 10
 
 [node name="BedsideTable" type="Sprite2D" parent="BackProps" unique_id=855732908]
-position = Vector2(3124.5, 930.49994)
+position = Vector2(3493.5, 908.49994)
 scale = Vector2(0.28203434, 0.28449965)
 texture = ExtResource("9_8mxea")
 
 [node name="Bed" type="Node2D" parent="BackProps" unique_id=1352236048]
+position = Vector2(369, -22)
 
 [node name="BedHeadboard" type="Sprite2D" parent="BackProps/Bed" unique_id=1586086374]
 position = Vector2(2083, 651)
@@ -109,12 +110,12 @@ scale = Vector2(0.5390853, 0.49338347)
 texture = ExtResource("13_dfwn5")
 
 [node name="PillBottle" type="Sprite2D" parent="BackProps" unique_id=1232314537]
-position = Vector2(3071, 689)
+position = Vector2(3440, 667)
 scale = Vector2(0.0616105, 0.06161051)
 texture = ExtResource("14_hvdqf")
 
 [node name="GlassOfWater" type="Sprite2D" parent="BackProps" unique_id=1086029140]
-position = Vector2(3161, 680.00006)
+position = Vector2(3530, 658.00006)
 scale = Vector2(0.064147696, 0.06843406)
 texture = ExtResource("15_h5en6")
 
@@ -166,7 +167,7 @@ script = ExtResource("7_jpf7g")
 facing = 1
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
-position = Vector2(1778, 923)
+position = Vector2(2172, 848)
 script = ExtResource("7_jpf7g")
 facing = 1
 also_for = Array[StringName]([&"reading_and_then_sleeping"])
@@ -175,14 +176,14 @@ night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
-position = Vector2(777, 1071)
-script = ExtResource("7_jpf7g")
-facing = 1
-
-[node name="FightGunLeanne" type="Marker2D" parent="RoomSpots" unique_id=951712411]
-position = Vector2(1220, 1080)
+position = Vector2(846, 1071)
 script = ExtResource("7_jpf7g")
 facing = 2
+
+[node name="FightGunLeanne" type="Marker2D" parent="RoomSpots" unique_id=951712411]
+position = Vector2(1452, 1082)
+script = ExtResource("7_jpf7g")
+facing = 1
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
 z_index = 40
