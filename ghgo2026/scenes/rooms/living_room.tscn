@@ -224,7 +224,7 @@ blocks = NodePath("../../Hotspots/FrontDoor")
 z_index = 30
 
 [node name="CoffeeTable" type="Sprite2D" parent="FrontProps" unique_id=514310673]
-position = Vector2(2727.7, 1271.1)
+position = Vector2(2728, 1271)
 scale = Vector2(1.371, 1.372)
 texture = ExtResource("10_331a7")
 
