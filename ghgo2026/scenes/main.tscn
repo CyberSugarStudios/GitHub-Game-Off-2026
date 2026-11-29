@@ -413,7 +413,7 @@ idle_faces_right = true
 stream = ExtResource("9_tm6hj")
 volume_db = -23.0
 area_mask = 1
-in_room_db = -35.0
+in_room_db = -27.0
 
 [node name="DavidHall" parent="Hall" unique_id=1897501765 instance=ExtResource("15_jkv2x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.463238, 0, -5.2921042)
@@ -433,7 +433,7 @@ animation = &"walk_side"
 [node name="Footsteps" parent="Hall/DavidHall" index="5" unique_id=1717291099]
 stream = ExtResource("11_kf5aa")
 volume_db = -23.0
-in_room_db = -35.0
+in_room_db = -27.0
 
 [node name="RoomEntrances" type="Node" parent="Hall" unique_id=1924097943]
 
