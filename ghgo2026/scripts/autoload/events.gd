@@ -20,4 +20,5 @@ signal near_missed(source: StringName)
 signal creature_moment(kind: StringName)
 signal dialogue_interrupt_requested
 signal time_skipped
+signal parent_reached_door(parent_id: StringName, room_id: StringName)
 @warning_ignore_restore("unused_signal")

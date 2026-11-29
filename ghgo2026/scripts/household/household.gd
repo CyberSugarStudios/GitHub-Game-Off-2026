@@ -6,6 +6,7 @@ extends Node
 @export var inner_rooms: Dictionary[StringName, StringName] = {}
 
 var _detours: Dictionary[StringName, Dictionary] = {}
+var _cleared: Dictionary[StringName, StringName] = {}
 
 func _ready() -> void:
 	GameClock.minute_changed.connect(
@@ -17,6 +18,7 @@ func _ready() -> void:
 	for parent in hall_parents:
 		parent.arrived.connect(_on_parent_arrived)
 	Events.parents_staged.connect(_on_parent_staged)
+	Events.parent_reached_door.connect(_on_reached_door)
 	place_everyone.call_deferred()
 
 func send(parent_id: StringName, location: StringName, minutes: int, then: Array = [], \
@@ -81,9 +83,24 @@ func _update() -> void:
 			GameState.set_parent_location(parent.parent_id, target)
 			continue
 		
+		if not _has_walked_out(parent.parent_id, current):
+			continue
 		GameState.set_parent_location(parent.parent_id, GameState.HALL)
 		_door(current)
 		parent.walk(_find_spot(current), to, target, to is HallMark)
+
+func _has_walked_out(parent_id: StringName, room_id: StringName) -> bool:
+	if _cleared.get(parent_id, &"") == room_id:
+		return true
+	var walking := false
+	for node in get_tree().get_nodes_in_group("room_actors"):
+		walking = (node as RoomActor).walk_out(parent_id, room_id) or walking
+	return not walking
+
+func _on_reached_door(parent_id: StringName, room_id: StringName) -> void:
+	_cleared[parent_id] = room_id
+	_update()
+	_cleared.erase(parent_id)
 
 func _on_parent_arrived(parent_id: StringName, room_id: StringName) -> void:
 	GameState.set_parent_activity(parent_id, _target_activity(parent_id))
