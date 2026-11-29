@@ -420,20 +420,25 @@ func _p3_drink_time(at: int) -> void:
 		return
 	if not _p3_running:
 		_p3_drinks += 1
-		if _p3_drinks >= p3_drunk_at:
-			GameState.set_flag(&"david_sedated")
+		_update_david_sedated()
 		return
 	for can in p3_beer_cans:
 		if not GameState.has_flag(can):
 			GameState.set_flag(can)
 			_p3_drinks += 1
-			if _p3_drinks >= p3_drunk_at:
-				GameState.set_flag(&"david_sedated")
+			_update_david_sedated()
 			_play_beer_can()
 			return
+	_update_david_sedated()
 	GameState.set_flag(&"david_sober_tonight")
 	if not _skipping:
 		say_in_background("p3_david_no_beer", PUZZLE_3)
+
+func _update_david_sedated() -> void:
+	if _p3_drinks >= p3_drunk_at:
+		GameState.set_flag(&"david_sedated")
+	else:
+		GameState.clear_flag(&"david_sedated")
 
 func _play_beer_can() -> void:
 	if GameState.controls_locked:
@@ -449,6 +454,7 @@ func _p3_pill_time(at: int) -> void:
 		return
 	if _p3_running and GameState.has_flag(&"pills_hidden"):
 		_p3_pills_missed = true
+		GameState.clear_flag(&"leanne_sedated")
 		if not _skipping:
 			say_in_background("p3_leanne_no_pills", PUZZLE_3)
 	else:
@@ -487,9 +493,9 @@ func _p3_try_night() -> bool:
 	household.send(DAD, &"parent_bedroom", p3_safe_minutes, [], &"opening_safe")
 	await wait_parent(DAD, &"parent_bedroom")
 	await wait_room(&"parent_bedroom")
+	GameState.set_controls_locked(true)
+	await wait(p3_code_delay)
 	if _p3_medicated:
-		GameState.set_controls_locked(true)
-		await wait(p3_code_delay)
 		await say("p3_safe_alone", true, PUZZLE_3)
 		GameState.add_near_miss()
 		household.send(DAD, &"living_room", 60)

@@ -124,14 +124,16 @@ func _on_power_used(power_id: StringName, id: StringName) -> void:
 
 func _wake_guards() -> void:
 	for parent_id in guarded_by:
-		if GameState.get_parent_location(parent_id) == _room_id and GameState.is_parent_asleep(parent_id):
+		if _alert(parent_id) and GameState.is_parent_asleep(parent_id):
 			GameState.keep_awake(parent_id, caught_awake_minutes)
 
 func _guarded() -> bool:
-	for parent_id in guarded_by:
-		if GameState.get_parent_location(parent_id) == _room_id:
-			return true
-	return false
+	return guarded_by.any(_alert)
+
+func _alert(parent_id: StringName) -> bool:
+	if GameState.get_parent_location(parent_id) != _room_id:
+		return false
+	return not (GameState.is_parent_asleep(parent_id) and GameState.has_flag(StringName("%s_sedated" % parent_id)))
 
 func _on_flag_set(id: StringName) -> void:
 	if id != done_flag or _done_shown:

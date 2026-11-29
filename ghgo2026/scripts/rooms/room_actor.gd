@@ -27,7 +27,7 @@ const STEPS: Dictionary[StringName, AudioStream] = {
 @export var walk_animation: StringName = &"walk_side"
 @export var idle_animation: StringName = &"idle"
 @export var step_stride: float = 450.0
-@export var step_volume_db: float = -8.0
+@export var step_volume_db: float = -14.0
 @export var animation_heights: Dictionary[StringName, float] = {}
 
 @onready var sprite: AnimatedSprite2D = $Sprite

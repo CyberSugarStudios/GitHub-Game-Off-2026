@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	if state != _state:
 		_state = state
 		_next_in = 0.0
-	if state == Creature.State.HIDDEN:
+	if state == Creature.State.HIDDEN or GameState.is_in_room():
 		_fade_out()
 		return
 	_next_in -= delta

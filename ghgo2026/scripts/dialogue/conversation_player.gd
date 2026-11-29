@@ -36,13 +36,15 @@ var _title := ""
 var _dialogue: DialogueResource = null
 var _protected := false
 var _queued: Array = []
+var _story_queue: Array = []
+var _story := false
 var _voice_tween: Tween
 var _started_frame := -1
 #endregion
 
 func _ready() -> void:
 	Events.conversation_requested.connect(play)
-	Events.dialogue_interrupt_requested.connect(interrupt)
+	Events.dialogue_interrupt_requested.connect(interrupt.bind(true))
 	Events.creature_moment.connect(_on_creature_moment)
 
 func _exit_tree() -> void:
@@ -54,9 +56,11 @@ func _exit_tree() -> void:
 func is_running() -> bool:
 	return _running
 
-func interrupt() -> void:
+func interrupt(force: bool = false) -> void:
 	_clear_queue()
-	if _running and not _frozen and _started_frame != Engine.get_process_frames():
+	if not _running or _frozen or _started_frame == Engine.get_process_frames():
+		return
+	if force or not _protected:
 		_stop_current()
 
 func current_title() -> String:
@@ -70,10 +74,12 @@ func _on_creature_moment(kind: StringName) -> void:
 		interrupt()
 
 func play(dialogue: DialogueResource, title: String, frozen: bool) -> void:
-	if _running and (_frozen or (_protected and not frozen)):
-		_queue(dialogue, title, frozen)
+	var story := _is_story(dialogue)
+	if _running and not _can_cut(story, frozen):
+		_queue(dialogue, title, frozen, story)
 		return
 	_stop_current()
+	_story = story
 	_title = title
 	_dialogue = dialogue
 	_protected = not interruptible_prefixes.any(func(prefix: String) -> bool: return title.begins_with(prefix))
@@ -145,17 +151,33 @@ func _finish(title: String) -> void:
 	_frozen = false
 	Events.subtitle_changed.emit("", "", 1.0, false)
 	Events.conversation_finished.emit(title)
-	if not _queued.is_empty():
+	if not _story_queue.is_empty():
+		var story_next: Array = _story_queue.pop_front()
+		play.call_deferred(story_next[0], story_next[1], story_next[2])
+	elif not _queued.is_empty():
 		var next: Array = _queued
 		_queued = []
-		if next[2] or Time.get_ticks_msec() - next[3] <= queue_seconds * 1000.0:
+		if Time.get_ticks_msec() - next[3] <= queue_seconds * 1000.0:
 			play.call_deferred(next[0], next[1], next[2])
 		else:
 			_drop(next[1])
 
-func _queue(dialogue: DialogueResource, title: String, frozen: bool) -> void:
-	if not _queued.is_empty() and _queued[2] and not frozen:
-		_drop(title)
+func _can_cut(story: bool, frozen: bool) -> bool:
+	if _frozen:
+		return false
+	if frozen:
+		return true
+	if story:
+		return not _story
+	return not _protected
+
+func _is_story(dialogue: DialogueResource) -> bool:
+	var file := dialogue.resource_path.get_file()
+	return file.begins_with("puzzle_") or file.begins_with("intro")
+
+func _queue(dialogue: DialogueResource, title: String, frozen: bool, story: bool) -> void:
+	if story or frozen:
+		_story_queue.append([dialogue, title, frozen])
 		return
 	_clear_queue()
 	_queued = [dialogue, title, frozen, Time.get_ticks_msec()]
