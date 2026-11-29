@@ -14,6 +14,7 @@ const KEY_PROMPT := preload("res://scenes/ui/key_prompt.tscn")
 @export var skip_prompt_linger: float = 1.0
 @export var video_to_black: float = 0.8
 @export var black_hold: float = 0.3
+@export var cover_fade: float = 0.5
 
 @onready var fade: ColorRect = $RoomView/FadeLayer/Fade
 @onready var astral_filter: ColorRect = $UI/AstralRealmColorFilter
@@ -33,15 +34,58 @@ var _skip_ring: FocusRing
 var _skip_prompt: KeyPrompt
 var _intro_elapsed := 0.0
 var _skip_visible_until := 0.0
+var _cover: CanvasLayer
+var _cover_bar: PillBar
+var _cover_start := 0.0
 static var _options_hint_shown := false
 
 func _ready() -> void:
 	_log_load("house built")
 	fade.color.a = 1.0
-	if story.play_intro and not GameState.has_flag(StoryDirector.INTRO_DONE):
-		music_director.play_intro()
-		_start_intro_video()
+	_show_loading_cover()
 	_warm_up()
+
+func _show_loading_cover() -> void:
+	_cover = CanvasLayer.new()
+	_cover.layer = 129
+	add_child(_cover)
+	var back: Control
+	if GameState.loading_cover:
+		var picture := TextureRect.new()
+		picture.texture = GameState.loading_cover
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_SCALE
+		back = picture
+	else:
+		var black := ColorRect.new()
+		black.color = Settings.fade_color()
+		back = black
+	_cover.add_child(back)
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_cover_start = GameState.loading_progress
+	_cover_bar = PillBar.new()
+	_cover_bar.value = _cover_start
+	_cover_bar.anchor_left = 0.5
+	_cover_bar.anchor_right = 0.5
+	_cover_bar.anchor_top = 1.0
+	_cover_bar.anchor_bottom = 1.0
+	_cover_bar.offset_left = -240.0
+	_cover_bar.offset_right = 240.0
+	_cover_bar.offset_top = -96.0
+	_cover_bar.offset_bottom = -78.0
+	_cover.add_child(_cover_bar)
+	GameState.loading_cover = null
+	GameState.loading_progress = 0.0
+
+func _hide_loading_cover(seconds: float) -> void:
+	if _cover == null:
+		return
+	var cover := _cover
+	_cover = null
+	var tween := create_tween().set_parallel()
+	for child in cover.get_children():
+		tween.tween_property(child, "modulate:a", 0.0, seconds)
+	tween.chain().tween_callback(cover.queue_free)
 
 static func _log_load(what: String) -> void:
 	Playtest.mark_load(what)
@@ -76,6 +120,8 @@ func _warm_up() -> void:
 	
 	var start_yaw := player.rotation.y
 	var slowest := 0
+	var steps_done := 0
+	var steps_total := 2 * warmup_turn_steps * warmup_frames_per_step
 	for astral in [1.0, 0.0]:
 		day_night.forced_astral = astral
 		for step in warmup_turn_steps:
@@ -86,6 +132,9 @@ func _warm_up() -> void:
 				var before := Time.get_ticks_msec()
 				await get_tree().process_frame
 				slowest = maxi(slowest, Time.get_ticks_msec() - before)
+				steps_done += 1
+				if _cover_bar:
+					_cover_bar.value = lerpf(_cover_start, 1.0, float(steps_done) / steps_total)
 	player.rotation.y = start_yaw
 	day_night.forced_astral = -1.0
 	_log_load("warm-up done (slowest frame %d ms)" % slowest)
@@ -100,10 +149,14 @@ func _warm_up() -> void:
 	var reveal_time := story.prepare()
 	var tween: Tween
 	if GameState.has_flag(StoryDirector.INTRO_DONE):
+		_hide_loading_cover(cover_fade)
 		tween = create_tween()
 		tween.tween_property(fade, "color:a", 0.0, reveal_time)
 		_flash_options_prompt()
 	else:
+		music_director.play_intro()
+		_start_intro_video()
+		_hide_loading_cover(cover_fade)
 		var screen := await _finish_intro_video()
 		fade.color.a = 0.0
 		music_director.end_intro(reveal_time)

@@ -3,6 +3,7 @@ extends VBoxContainer
 
 const KEY_PROMPT := preload("res://scenes/ui/key_prompt.tscn")
 const CLICK_SHEET := preload("res://assets/sprites/ui/clicking.webp")
+const SCROLL_SHEET := preload("res://assets/sprites/ui/scroll_icon.webp")
 const TAUGHT_FLAG := &"power_click_taught"
 
 @export var row_size := Vector2(300, 40)
@@ -76,6 +77,15 @@ func _rebuild() -> void:
 		hint.icon_sheet = CLICK_SHEET
 		hint.show_prompt("", "Choose a power")
 		add_child(hint)
+	if not in_room and powers.size() > 1:
+		var scroll_hint := KEY_PROMPT.instantiate() as KeyPrompt
+		scroll_hint.font_size = 22
+		scroll_hint.icon_height = 48.0
+		scroll_hint.icon_frames = 2
+		scroll_hint.icon_fps = 3.0
+		scroll_hint.icon_sheet = SCROLL_SHEET
+		scroll_hint.show_prompt("", "Choose a power")
+		add_child(scroll_hint)
 	for i in powers.size():
 		var power := powers[i]
 		var button := Button.new()

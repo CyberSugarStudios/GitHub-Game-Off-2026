@@ -10,6 +10,7 @@ const ACTORS_Z := 20
 @export var day_glow: float = 1.1
 @export var night_level: float = 0.15
 @export_range(0.0, 1.0) var sky_tint: float = 0.6
+@export_range(0.0, 1.0) var day_tint: float = 0.15
 @export var astral_tint := Color(0.12, 0.4, 0.42)
 @export var light_energy: float = 1.0
 
@@ -138,24 +139,13 @@ func _find_room() -> Room:
 	return node as Room
 
 func _default_sky() -> Gradient:
-	var night := Color(0.04, 0.06, 0.13)
-	var day := Color(0.62, 0.78, 0.95)
+	var night := Color(0.06, 0.09, 0.22)
+	var sunrise := Color(1.0, 0.85, 0.45)
+	var day := Color(0.6, 0.82, 1.0)
+	var sunset := Color(1.0, 0.5, 0.2)
 	var gradient := Gradient.new()
-	var morning := Color(0.7, 0.86, 1.0)
-	gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.28, 0.31, 0.4, 0.65, 0.75, 0.79, 1.0])
-	gradient.colors = PackedColorArray(
-		[
-			night,
-			night,
-			Color(0.95, 0.65, 0.55),
-			morning,
-			day,
-			day,
-			Color(0.95, 0.5, 0.38),
-			night,
-			night
-		]
-	)
+	gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.28, 0.33, 0.7, 0.75, 0.79, 1.0])
+	gradient.colors = PackedColorArray([night, night, sunrise, day, day, sunset, night, night])
 	return gradient
 
 func _process(_delta: float) -> void:
@@ -170,6 +160,7 @@ func _process(_delta: float) -> void:
 	if sky:
 		sky.modulate = sky_color
 	_scenery.set_shader_parameter("light_color", Vector3(lit.r, lit.g, lit.b))
+	_scenery.set_shader_parameter("tint_amount", lerpf(sky_tint, day_tint, daylight * (1.0 - astral)))
 	var sunlight := Color.WHITE.lerp(hue, 0.4)
 	if window_light:
 		window_light.color = sunlight

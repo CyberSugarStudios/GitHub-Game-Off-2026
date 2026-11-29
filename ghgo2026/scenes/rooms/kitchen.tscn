@@ -292,13 +292,19 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(1336, 1025)
 script = ExtResource("10_78330")
 facing = 1
+night_offset = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
 [node name="DrinkingCoffee" type="Marker2D" parent="RoomSpots" unique_id=1336229315]
 position = Vector2(2464, 1040)
 script = ExtResource("10_78330")
 facing = 1
+night_offset = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
+
+[node name="Door" type="Marker2D" parent="RoomSpots" unique_id=915703014]
+position = Vector2(2152, 1134)
+script = ExtResource("10_78330")
 
 [node name="RoomDepth" type="Node2D" parent="." unique_id=1088972780]
 script = ExtResource("10_fiuqx")

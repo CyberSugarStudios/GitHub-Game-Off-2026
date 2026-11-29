@@ -104,12 +104,14 @@ func _enter_game(pressed: BaseButton) -> void:
 	var bar := _make_load_bar()
 	var progress := []
 	while ResourceLoader.load_threaded_get_status(GAME_SCENE_PATH, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		bar.value = progress[0]
+		bar.value = progress[0] * 0.5
 		await get_tree().process_frame
-	bar.value = 1.0
+	bar.value = 0.5
 	await get_tree().process_frame
 	await get_tree().process_frame
-	await _fade_out()
+	GameState.loading_cover = ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	GameState.loading_progress = 0.5
+	await _fade_out(false)
 	var scene := ResourceLoader.load_threaded_get(GAME_SCENE_PATH) as PackedScene
 	Playtest.mark_load("title faded")
 	if scene:
@@ -117,7 +119,13 @@ func _enter_game(pressed: BaseButton) -> void:
 	else:
 		get_tree().change_scene_to_file(GAME_SCENE_PATH)
 
-func _fade_out() -> void:
+func _fade_out(visual: bool = true) -> void:
+	if not visual:
+		Music.stop(LEAVE_FADE)
+		var quiet := create_tween()
+		quiet.tween_property(mp3_player.audio, "volume_linear", 0.0, LEAVE_FADE)
+		await quiet.finished
+		return
 	var black := ColorRect.new()
 	black.color = Settings.fade_color()
 	black.color.a = 0.0

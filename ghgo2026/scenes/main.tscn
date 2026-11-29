@@ -1251,6 +1251,7 @@ front_door_sound = NodePath("../Hall/RoomEntrances/LivingRoomDoorway/FrontDoorSo
 title_card = NodePath("../RoomView/FadeLayer/TitleCard")
 pamphlet = NodePath("../PamphletView")
 painting_fight_spot = NodePath("../Hall/HallMarks/PaintingFightSpot")
+p5_bloom_color = Color(1, 1, 1, 1)
 
 [node name="HintBarks" type="Node" parent="." unique_id=666209787 node_paths=PackedStringArray("household", "conversation_player", "prompt_label")]
 script = ExtResource("44_cjqg0")

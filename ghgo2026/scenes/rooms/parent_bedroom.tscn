@@ -210,7 +210,7 @@ position = Vector2(1820, 1085)
 script = ExtResource("7_jpf7g")
 
 [node name="Door" type="Marker2D" parent="RoomSpots" unique_id=686384176]
-position = Vector2(1500, 1120)
+position = Vector2(1450, 1120)
 script = ExtResource("7_jpf7g")
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]

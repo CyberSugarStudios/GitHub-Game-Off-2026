@@ -434,6 +434,10 @@ facing = 2
 night_offset = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
+[node name="Door" type="Marker2D" parent="RoomSpots" unique_id=309245028]
+position = Vector2(1921, 1137)
+script = ExtResource("12_8llds")
+
 [node name="RoomDepth" type="Node2D" parent="." unique_id=845349053]
 script = ExtResource("12_a5o1a")
 

@@ -189,6 +189,10 @@ facing = 1
 night_offset = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
+[node name="Door" type="Marker2D" parent="RoomSpots" unique_id=816158405]
+position = Vector2(2011, 1130)
+script = ExtResource("7_o0bpy")
+
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
 z_index = 40
 

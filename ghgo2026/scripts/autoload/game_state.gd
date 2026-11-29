@@ -51,6 +51,8 @@ var overlay_open := false
 var shift_allowed := true
 var regen_paused := false
 var guarded_room: StringName = &""
+var loading_cover: Texture2D
+var loading_progress := 0.0
 #endregion
 #endregion
 #endregion

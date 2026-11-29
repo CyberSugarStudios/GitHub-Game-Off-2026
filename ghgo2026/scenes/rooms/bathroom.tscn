@@ -17,6 +17,7 @@
 [ext_resource type="Shader" uid="uid://b6ks4g2l88j1c" path="res://shaders/steam.gdshader" id="8_ylyxw"]
 [ext_resource type="Texture2D" uid="uid://cb36ouwmoyceb" path="res://assets/textures/light_mask.webp" id="9_t60wq"]
 [ext_resource type="Script" uid="uid://byaff13r4lxs2" path="res://scripts/rooms/room_light.gd" id="10_juav1"]
+[ext_resource type="Script" uid="uid://26eyobriow6j" path="res://scripts/rooms/room_spot.gd" id="18_q27kx"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_2fl2y"]
 domain_warp_enabled = true
@@ -192,5 +193,11 @@ color = Color(1, 0.93333334, 0.8392157, 1)
 texture = ExtResource("9_t60wq")
 texture_scale = 16.0
 script = ExtResource("10_juav1")
+
+[node name="RoomSpots" type="Node2D" parent="." unique_id=156702188]
+
+[node name="Door" type="Marker2D" parent="RoomSpots" unique_id=1887963766]
+position = Vector2(1956, 1120)
+script = ExtResource("18_q27kx")
 
 [editable path="WindowView"]
