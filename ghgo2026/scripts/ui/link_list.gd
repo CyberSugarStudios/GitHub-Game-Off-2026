@@ -6,14 +6,15 @@ const ALLURA := preload("res://assets/fonts/Allura-Regular.ttf")
 const TEAL := Color(0.4392157, 0.6862745, 0.6392157)
 
 @export var links: PackedStringArray = [
-	"# Repo",
+	"# GitHub Repo",
 	"Interim|https://github.com/CyberSugarStudios/GitHub-Game-Off-2026",
+	"",
 	"# CyberSugar Studios",
 	"Website|https://cybersugarstudios.com",
 	"itch.io|https://cybersugarstudios.itch.io",
 	"",
 	"# Team Links",
-	"Phrenix|https://itch.io/profile/phr3nix",
+	"Phrenix|https://www.artstation.com/phren",
 	"Sunny Bee|https://www.tiktok.com/@sunny_b.e.e",
 	"KatyaArt132|https://www.tiktok.com/@katyaart132",
 	"Lee Campos|https://www.tiktok.com/@_lee_camposss",
