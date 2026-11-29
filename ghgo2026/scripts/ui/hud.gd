@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const SHIFT_HINT_FLAG := &"shift_hint_done"
 const SPEAKER_COLORS: Dictionary[String, Color] = {
 	"Leanne": Color("#948381"),
 	"David": Color("#979577"),
@@ -62,6 +63,7 @@ var _memory_player: AudioStreamPlayer
 var _breath_player: AudioStreamPlayer
 var _breath_astral := false
 var _move_hint: Control
+var _shift_hint: Control
 var _known_bars := 0
 var _memory_animations := 0
 
@@ -96,6 +98,10 @@ func _ready() -> void:
 	GameState.room_changed.connect(_on_room_changed_for_hints)
 	clock.visible = GameState.has_flag(&"clock_shown") or GameState.has_flag(&"intro_done")
 	GameState.flag_set.connect(_on_flag_set_for_clock)
+	GameState.flag_set.connect(_on_flag_set_for_shift)
+	GameState.plane_changed.connect(_on_plane_changed_for_shift)
+	if GameState.has_flag(StoryDirector.INTRO_DONE):
+		_show_shift_hint.call_deferred()
 	
 	#current state instantly on load
 	_on_energy_changed(GameState.energy, GameState.max_bars)
@@ -328,6 +334,37 @@ func _wasd_cluster() -> VBoxContainer:
 		bottom.add_child(_hint_prompt(letter, ""))
 	cluster.add_child(bottom)
 	return cluster
+
+func _on_flag_set_for_shift(id: StringName) -> void:
+	if id == StoryDirector.INTRO_DONE:
+		_show_shift_hint()
+
+func _show_shift_hint() -> void:
+	if GameState.has_flag(SHIFT_HINT_FLAG) or is_instance_valid(_shift_hint):
+		return
+	while GameState.controls_locked or not GameState.shift_allowed:
+		await get_tree().process_frame
+	if GameState.has_flag(SHIFT_HINT_FLAG) or is_instance_valid(_shift_hint):
+		return
+	var prompt := _hint_prompt("Shift", "Cross between planes")
+	add_child(prompt)
+	_shift_hint = prompt
+	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	prompt.offset_top = -240.0
+	prompt.offset_bottom = -240.0
+	prompt.modulate.a = 0.0
+	prompt.create_tween().tween_property(prompt, "modulate:a", 1.0, 0.6)
+
+func _on_plane_changed_for_shift(in_astral: bool) -> void:
+	if not in_astral or GameState.has_flag(SHIFT_HINT_FLAG):
+		return
+	GameState.set_flag(SHIFT_HINT_FLAG)
+	if is_instance_valid(_shift_hint):
+		var tween := _shift_hint.create_tween()
+		tween.tween_property(_shift_hint, "modulate:a", 0.0, 0.6)
+		tween.tween_callback(_shift_hint.queue_free)
 
 func _on_flag_set_for_clock(id: StringName) -> void:
 	if id == &"clock_shown":
