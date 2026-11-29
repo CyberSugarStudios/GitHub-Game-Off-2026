@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://0bqy0em324wk" path="res://scripts/hud_clock.gd" id="14_yc10j"]
 [ext_resource type="PackedScene" uid="uid://ytva5plunhw8" path="res://scenes/household/hall_parent.tscn" id="15_jkv2x"]
 [ext_resource type="Script" uid="uid://cup4c1hbpt1b" path="res://scripts/ui/power_menu.gd" id="15_pm3ni"]
+[ext_resource type="AudioStream" uid="uid://j2ia75ns1j21" path="res://assets/audio/sfx/varied/tinkering.wav" id="17_tc087"]
 [ext_resource type="PackedScene" uid="uid://dw6ulots2gxv" path="res://scenes/creature/creature.tscn" id="19_2cjbq"]
 [ext_resource type="Script" uid="uid://bjq72crji2awk" path="res://scripts/interaction/hall_painting.gd" id="19_chjal"]
 [ext_resource type="Script" uid="uid://dekcomumltder" path="res://scripts/rooms/door_sounds.gd" id="19_j4bwh"]
@@ -515,6 +516,10 @@ hidden_after_flag = &"garage_handle_tried"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hall/RoomEntrances/GarageDoor/GarageDoorTrigger" unique_id=1553411129]
 shape = SubResource("BoxShape3D_53m36")
+
+[node name="Tinkering" type="AudioStreamPlayer3D" parent="Hall/RoomEntrances/GarageDoor" unique_id=1557780419]
+stream = ExtResource("17_tc087")
+volume_db = -4.0
 
 [node name="ParentBedroomDoor" parent="Hall/RoomEntrances" unique_id=1955474854 instance=ExtResource("9_choun")]
 transform = Transform3D(1, 0, -8.940697e-08, 0, 1, 0, 8.940697e-08, 0, 1, -6.4535427, 0, -6.4992785)

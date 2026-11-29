@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" uid="uid://bxc4qqotwqej3" path="res://assets/sprites/rooms/garage/keepsakes_spilled_rope.webp" id="17_y2trn"]
 [ext_resource type="Texture2D" uid="uid://cwff4d0qky6yx" path="res://assets/sprites/rooms/garage/keepsakes_spilled_compass.webp" id="18_fpmw2"]
 [ext_resource type="Texture2D" uid="uid://d316knkkslni5" path="res://assets/sprites/rooms/garage/keepsakes_spilled_flashlight.webp" id="19_qqx7w"]
+[ext_resource type="AudioStream" uid="uid://j2ia75ns1j21" path="res://assets/audio/sfx/varied/tinkering.wav" id="29_fpmw2"]
+[ext_resource type="Script" uid="uid://cjsclnw6dgxgk" path="res://scripts/rooms/activity_sound.gd" id="30_qqx7w"]
 
 [node name="Garage" type="Node2D" unique_id=1374467056]
 script = ExtResource("1_nl2ye")
@@ -273,3 +275,10 @@ color = Color(1, 0.93333334, 0.8392157, 1)
 texture = ExtResource("11_kq0ux")
 texture_scale = 16.0
 script = ExtResource("12_ydii2")
+
+[node name="Tinkering" type="AudioStreamPlayer" parent="." unique_id=1998331303]
+stream = ExtResource("29_fpmw2")
+script = ExtResource("30_qqx7w")
+parent_id = &"david"
+activity = &"tinkering"
+every_seconds = Vector2(8, 16)

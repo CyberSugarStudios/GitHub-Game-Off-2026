@@ -25,6 +25,8 @@ extends Node
 @export var intro_fade_in: float = 2.0
 @export var intro_ambience: AudioStream
 @export var intro_ambience_db: float = -6.0
+@export var bus_ambience: AudioStream = preload("res://assets/audio/sfx/varied/bus_noises.mp3")
+@export var bus_ambience_db: float = -8.0
 @export_subgroup("Earbuds")
 @export var earbuds_low_cut_hz: float = 500.0
 @export var earbuds_high_cut_hz: float = 3500.0
@@ -115,6 +117,7 @@ func play_intro() -> void:
 
 func intro_to_earbuds(fade_time: float) -> void:
 	create_tween().tween_method(_set_earbuds, 0.0, 1.0, fade_time)
+	_start_intro_sound(bus_ambience, &"Ambience", bus_ambience_db)
 
 func _set_earbuds(amount: float) -> void:
 	var earbuds := AudioServer.get_bus_index(EARBUDS_BUS)

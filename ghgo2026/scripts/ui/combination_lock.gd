@@ -29,8 +29,12 @@ signal close_requested
 @export_group("Sounds")
 @export var turn_sound: AudioStream = preload("res://assets/audio/sfx/lock_dial_turn.mp3")
 @export var open_sound: AudioStream = preload("res://assets/audio/sfx/lock_open.mp3")
+@export var fail_sound: AudioStream
+@export var wrong_pause: float = 1.5
 
 var _digits: Array[int] = []
+var _touched: Array[bool] = []
+var _since_turn := 0.0
 var _labels: Array[Label] = []
 var _root: Control
 var _shackle: TextureRect
@@ -90,7 +94,9 @@ func _build() -> void:
 	_root.add_child(body)
 	for i in dial_centers.size():
 		_root.add_child(_make_dial(i, Vector2(0.0, _top) + dial_centers[i] - dial_size * 0.5))
-		_digits.append(0)
+	for i in _digits.size():
+		_digits[i] = 0
+		_labels[i].text = "0"
 
 func _make_dial(index: int, at: Vector2) -> Button:
 	var dial := Button.new()
@@ -131,6 +137,8 @@ func _turn(index: int, step: int = 1) -> void:
 	if _opening:
 		return
 	_digits[index] = posmod(_digits[index] + step, 10)
+	_touched[index] = true
+	_since_turn = 0.0
 	_play(turn_sound)
 	var label := _labels[index]
 	label.text = str(_digits[index])
@@ -144,6 +152,36 @@ func _turn(index: int, step: int = 1) -> void:
 		entry += str(digit)
 	if entry == code:
 		_open_lock()
+
+func _process(delta: float) -> void:
+	if not visible or _opening or _touched.is_empty() or _touched.has(false):
+		return
+	_since_turn += delta
+	if _since_turn >= wrong_pause:
+		_reject()
+
+func _reject() -> void:
+	for i in _touched.size():
+		_touched[i] = false
+	_play(fail_sound)
+	var base := _root.position.x
+	var shake := create_tween()
+	for offset in [18.0, -14.0, 10.0, -6.0, 0.0]:
+		shake.tween_property(_root, "position:x", base + offset, 0.05)
+	await shake.finished
+	for i in _digits.size():
+		if _digits[i] != 0:
+			_reset_dial(i)
+
+func _reset_dial(index: int) -> void:
+	_digits[index] = 0
+	var label := _labels[index]
+	label.text = "0"
+	label.position.y = -dial_size.y * 0.35
+	label.modulate.a = 0.0
+	var roll := label.create_tween().set_parallel()
+	roll.tween_property(label, "position:y", 0.0, 0.12).set_ease(Tween.EASE_OUT)
+	roll.tween_property(label, "modulate:a", 1.0, 0.12)
 
 func _open_lock() -> void:
 	_opening = true
