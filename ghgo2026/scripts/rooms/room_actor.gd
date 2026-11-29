@@ -29,6 +29,7 @@ const STEPS: Dictionary[StringName, AudioStream] = {
 @export var step_stride: float = 450.0
 @export var step_volume_db: float = -14.0
 @export var animation_heights: Dictionary[StringName, float] = {}
+@export var room_scale: float = 1.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var placeholder: CanvasItem = get_node_or_null("Placeholder")
@@ -37,6 +38,7 @@ var _room_id: StringName
 var _target := Vector2.ZERO
 var _walking := false
 var _shown_awake := false
+var _pose_offset := Vector2.ZERO
 var _room: Room
 var _steps: AudioStreamPlayer
 var _walked := 0.0
@@ -44,7 +46,7 @@ var _leanne_frames := preload("res://assets/sprites/Animations/frames/mom/leanne
 var _david_frames := preload("res://assets/sprites/Animations/frames/dad/david_frames.tres")
 
 func _ready() -> void:
-	scale = Vector2.ONE * float(PARENT_SCALES.get(parent_id, scale.x))
+	scale = Vector2.ONE * float(PARENT_SCALES.get(parent_id, scale.x)) * room_scale
 	GameClock.hour_changed.connect(func(_day: int, _hour: int) -> void:
 		if visible and not _walking:
 			_stand())
@@ -117,6 +119,7 @@ func _process(delta: float) -> void:
 		if GameState.is_kept_awake(parent_id) != _shown_awake:
 			_stand()
 		return
+	_pose_offset = Vector2.ZERO
 	if GameState.is_parent_held(parent_id):
 		_animate(idle_animation, sprite.flip_h)
 		return
@@ -154,6 +157,7 @@ func _stand() -> void:
 		anim = activity if frames and frames.has_animation(activity) else idle_animation
 	if GameState.is_kept_awake(parent_id) and String(anim).contains("sleep"):
 		anim = idle_animation
+	_pose_offset = _night_offset(activity, anim)
 	_animate(anim, _standing_flip(activity))
 	_place_doorway_base(activity)
 
@@ -211,7 +215,7 @@ func _animate(anim: StringName, flip: float) -> void:
 	if texture:
 		var anim_height := _height_for(anim)
 		sprite.scale = Vector2.ONE * (anim_height / texture.get_height())
-		sprite.position.y = -anim_height * 0.5
+		sprite.position = Vector2(0.0, -anim_height * 0.5) + _pose_offset / scale.x
 		var shift: float = CANVAS_SHIFTS.get(parent_id, {}).get(anim, 0.0)
 		var canvas_height: float = CANVAS_HEIGHTS.get(parent_id, {}).get(anim, texture.get_height())
 		sprite.offset.x = shift * texture.get_height() / canvas_height * (-1.0 if sprite.flip_h else 1.0)
@@ -235,6 +239,12 @@ func _spot_node(spot_name: StringName) -> Node2D:
 		if spot and spot.matches(spot_name):
 			return spot
 	return spots.get_node_or_null(NodePath(spot_name)) as Node2D
+
+func _night_offset(activity: StringName, anim: StringName) -> Vector2:
+	var spot := _spot_node(activity)
+	if spot is RoomSpot and anim == (spot as RoomSpot).night_animation:
+		return (spot as RoomSpot).night_offset
+	return Vector2.ZERO
 
 func _spot(spot_name: StringName, fallback: Vector2) -> Vector2:
 	var marker := _spot_node(spot_name)
