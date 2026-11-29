@@ -25,6 +25,9 @@ const DAY_NIGHT := preload("res://resources/day_night_palette.tres")
 @export var off_when_asleep_sober: bool = false
 @export var on_sound: AudioStream
 @export var off_sound: AudioStream
+@export var on_loop: AudioStream
+@export var loop_volume_db: float = -12.0
+@export var loop_fade_db: float = 60.0
 
 var _room_id: StringName
 var _level := 0.0
@@ -35,6 +38,7 @@ var _shot_energy := 1.0
 var _flicker_energy := 1.0
 var _was_on := false
 var _switch_sound: AudioStreamPlayer
+var _loop: AudioStreamPlayer
 
 func _ready() -> void:
 	var node := get_parent()
@@ -49,6 +53,12 @@ func _ready() -> void:
 	)
 	_level = 1.0 if _is_switched_on() else 0.0
 	_was_on = _is_switched_on()
+	if on_loop:
+		_loop = AudioStreamPlayer.new()
+		_loop.stream = on_loop
+		_loop.bus = &"SFX"
+		_loop.volume_db = -60.0
+		add_child(_loop)
 	if on_sound or off_sound:
 		_switch_sound = AudioStreamPlayer.new()
 		_switch_sound.bus = &"SFX"
@@ -59,6 +69,7 @@ func _process(delta: float) -> void:
 	if switched_on != _was_on:
 		_was_on = switched_on
 		_play_switch(switched_on)
+	_update_loop(switched_on, delta)
 	_level = move_toward(_level, 1.0 if switched_on else 0.0, delta * fade_speed)
 	var daylight := DAY_NIGHT.sun_energy.sample(GameClock.get_day_fraction())
 	var strength := on_energy * _level * lerpf(1.0, day_strength, daylight) * (1.0 - DayNight.astral_amount)
@@ -87,8 +98,17 @@ func _is_switched_on() -> bool:
 func _dozed_off(parent_id: StringName) -> bool:
 	if not off_when_asleep_sober or not GameState.is_parent_asleep(parent_id):
 		return false
-	var drank := String(GameState.get_parent_activity(parent_id)).contains("drinking")
-	return not drank or GameState.has_flag(StringName("%s_sober_tonight" % parent_id))
+	return not GameState.has_flag(StringName("%s_sedated" % parent_id))
+
+func _update_loop(switched_on: bool, delta: float) -> void:
+	if _loop == null:
+		return
+	var wanted := switched_on and GameState.current_room == _room_id
+	if wanted and not _loop.playing:
+		_loop.play(randf() * on_loop.get_length())
+	_loop.volume_db = move_toward(_loop.volume_db, loop_volume_db if wanted else -60.0, loop_fade_db * delta)
+	if not wanted and _loop.playing and _loop.volume_db <= -59.0:
+		_loop.stop()
 
 func _play_switch(switched_on: bool) -> void:
 	var stream := on_sound if switched_on else off_sound
