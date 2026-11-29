@@ -172,7 +172,6 @@ z_index = 30
 position = Vector2(780, 1073)
 script = ExtResource("7_jpf7g")
 facing = 1
-night_offset = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648 node_paths=PackedStringArray("approach")]
 position = Vector2(2991, 943)
@@ -197,20 +196,18 @@ approach = NodePath("../BesideBed")
 position = Vector2(846, 1071)
 script = ExtResource("7_jpf7g")
 facing = 2
-night_offset = null
 
 [node name="FightGunLeanne" type="Marker2D" parent="RoomSpots" unique_id=951712411]
 position = Vector2(1452, 1082)
 script = ExtResource("7_jpf7g")
 facing = 1
-night_offset = null
 
 [node name="BesideBed" type="Marker2D" parent="RoomSpots" unique_id=1615757114]
-position = Vector2(1820, 1085)
+position = Vector2(3371, 1185)
 script = ExtResource("7_jpf7g")
 
 [node name="Door" type="Marker2D" parent="RoomSpots" unique_id=686384176]
-position = Vector2(1500, 1120)
+position = Vector2(1504, 1180)
 script = ExtResource("7_jpf7g")
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
