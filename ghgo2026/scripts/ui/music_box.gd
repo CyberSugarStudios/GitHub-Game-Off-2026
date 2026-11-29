@@ -10,17 +10,21 @@ const KEY_PROMPT := preload("res://scenes/ui/key_prompt.tscn")
 @export var music_fade: float = 1.0
 @export var opened_flag: StringName = &"music_box_seen"
 @export var closed_flag: StringName = &"music_box_left"
-@export var wind_seconds: float = 1.4
-@export var wind_ticks: int = 8
-@export var wind_sound: AudioStream = preload("res://assets/audio/sfx/lock_dial_turn.mp3")
+@export var wind_seconds: float = 2.0
+@export var wind_speed: float = 2.0
+@export var wind_sound: AudioStream = preload("res://assets/audio/sfx/varied/winding.mp3")
+@export var wind_volume_db: float = 6.0
+@export var rewind_after_seconds: float = 0.0
 
 @onready var art: AnimatedSprite2D = $TextureRect
 
 var _lullaby: AudioStreamPlayer
 var _fade: Tween
-var _winding := false
 var _tick: AudioStreamPlayer
 var _wind_prompt: KeyPrompt
+var _wind_ring: FocusRing
+var _wound := 0.0
+var _winding := false
 
 func _ready() -> void:
 	visible = false
@@ -32,11 +36,11 @@ func _ready() -> void:
 	_tick = AudioStreamPlayer.new()
 	_tick.stream = wind_sound
 	_tick.bus = &"SFX"
-	_tick.max_polyphony = 3
+	_tick.volume_db = wind_volume_db
 	add_child(_tick)
 	_wind_prompt = KEY_PROMPT.instantiate() as KeyPrompt
 	_wind_prompt.font_size = 26
-	_wind_prompt.show_prompt("W", "Wind it up")
+	_wind_prompt.show_prompt("W", "Wind it up", "Hold")
 	_wind_prompt.visible = false
 	add_child(_wind_prompt)
 	_wind_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -46,23 +50,74 @@ func _ready() -> void:
 	_wind_prompt.offset_bottom = -40.0
 	_wind_prompt.offset_left = 240.0
 	_wind_prompt.offset_right = 240.0
+	_wind_ring = FocusRing.new()
+	_wind_ring.listen_to_events = false
+	_wind_ring.radius = 30.0
+	_wind_prompt.get_node("Key").add_child(_wind_ring)
+	_wind_ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func open() -> void:
 	if visible:
 		return
 	visible = true
+	_wound = 0.0
+	art.pause()
 	GameState.set_controls_locked(true)
-	_play_lullaby()
 	_say_once("music_box_opened", opened_flag)
 
 func close() -> void:
 	if not visible:
 		return
 	visible = false
+	_stop_winding()
+	_wound = 0.0
 	GameState.set_controls_locked(false)
 	_stop_lullaby()
 	_say_once("music_box_closed", closed_flag)
 	closed.emit()
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	var can_wind := _can_wind()
+	_wind_prompt.visible = can_wind
+	if can_wind and Input.is_action_pressed("move_forward"):
+		_wound = minf(_wound + delta, wind_seconds)
+		_start_winding()
+		if _wound >= wind_seconds:
+			_finish_winding()
+	else:
+		_wound = maxf(_wound - delta * 2.0, 0.0)
+		_stop_winding()
+	_wind_ring.set_progress(_wound / wind_seconds)
+
+func _can_wind() -> bool:
+	if not _lullaby.playing:
+		return true
+	return rewind_after_seconds > 0.0 and _lullaby.get_playback_position() >= rewind_after_seconds
+
+func _start_winding() -> void:
+	if _winding:
+		return
+	_winding = true
+	_stop_lullaby()
+	art.speed_scale = wind_speed
+	art.play_backwards()
+	_tick.play()
+
+func _stop_winding() -> void:
+	if not _winding:
+		return
+	_winding = false
+	art.pause()
+	_tick.stop()
+
+func _finish_winding() -> void:
+	_stop_winding()
+	_wound = 0.0
+	art.speed_scale = 1.0
+	art.play()
+	_play_lullaby()
 
 func _play_lullaby() -> void:
 	if _fade:
@@ -75,11 +130,12 @@ func _stop_lullaby() -> void:
 	if not _lullaby.playing:
 		return
 	_fade = create_tween()
-	_fade.tween_property(_lullaby, "volume_db", -40.0, music_fade)
+	_fade.tween_property(_lullaby, "volume_db", -40.0, music_fade * 0.5)
 	_fade.tween_callback(_lullaby.stop)
 	Music.duck(false, music_fade)
 
 func _on_lullaby_finished() -> void:
+	art.pause()
 	Music.duck(false, music_fade)
 
 func _say_once(cue: String, flag: StringName) -> void:
@@ -88,42 +144,15 @@ func _say_once(cue: String, flag: StringName) -> void:
 	GameState.set_flag(flag)
 	Events.conversation_requested.emit(REACTIONS, cue, false)
 
-func _process(_delta: float) -> void:
-	if not visible or _winding:
-		return
-	_wind_prompt.visible = not _lullaby.playing
-	if _lullaby.playing and not art.is_playing():
-		art.play()
-	elif not _lullaby.playing and art.is_playing():
-		art.pause()
-
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event.is_action_pressed("move_forward"):
-		if not _winding:
-			_rewind()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("move_backward") or event.is_action_pressed("interact"):
 		close()
 		get_viewport().set_input_as_handled()
-
-func _rewind() -> void:
-	_winding = true
-	_wind_prompt.visible = false
-	_lullaby.stop()
-	art.play_backwards()
-	for i in wind_ticks:
-		_tick.pitch_scale = randf_range(0.9, 1.1)
-		_tick.play()
-		await get_tree().create_timer(wind_seconds / wind_ticks).timeout
-		if not visible:
-			break
-	art.pause()
-	_winding = false
-	if visible:
-		_play_lullaby()
 
 func _exit_tree() -> void:
 	if _lullaby and _lullaby.playing:

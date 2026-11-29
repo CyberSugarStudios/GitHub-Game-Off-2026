@@ -8,8 +8,6 @@ const DAY_NIGHT := preload("res://resources/day_night_palette.tres")
 @export var lit_hours := Vector2(0.0, 24.0)
 @export var needs_activity: String = ""
 @export var fade_speed: float = 4.0
-
-@export_group("TV")
 @export var tv_flicker: bool = false
 @export var tv_colors := PackedColorArray([
 	Color(0.55, 0.75, 1.0),
@@ -25,6 +23,7 @@ const DAY_NIGHT := preload("res://resources/day_night_palette.tres")
 @export var off_when_asleep_sober: bool = false
 @export var on_sound: AudioStream
 @export var off_sound: AudioStream
+@export var on_while_awake: StringName
 @export var on_loop: AudioStream
 @export var loop_volume_db: float = -12.0
 @export var loop_fade_db: float = 60.0
@@ -81,6 +80,9 @@ func _process(delta: float) -> void:
 func _is_switched_on() -> bool:
 	if _cut:
 		return false
+	if on_while_awake != &"" and GameState.get_parent_location(on_while_awake) == _room_id \
+		and GameState.is_kept_awake(on_while_awake):
+			return true
 	var hour := GameClock.get_day_fraction() * 24.0
 	var in_hours := (hour >= lit_hours.x and hour < lit_hours.y) if lit_hours.x <= lit_hours.y \
 		else (hour >- lit_hours.x or hour < lit_hours.y)

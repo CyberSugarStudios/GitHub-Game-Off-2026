@@ -30,6 +30,8 @@ const STEPS: Dictionary[StringName, AudioStream] = {
 @export var step_volume_db: float = -14.0
 @export var animation_heights: Dictionary[StringName, float] = {}
 @export var room_scale: float = 1.0
+@export var fallback_spot: StringName
+@export var hold_spot: StringName
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var placeholder: CanvasItem = get_node_or_null("Placeholder")
@@ -37,7 +39,7 @@ const STEPS: Dictionary[StringName, AudioStream] = {
 var _room_id: StringName
 var _target := Vector2.ZERO
 var _walking := false
-var _shown_awake := false
+var _shown_pose := ""
 var _pose_offset := Vector2.ZERO
 var _room: Room
 var _steps: AudioStreamPlayer
@@ -97,7 +99,7 @@ func _refresh(walk_in: bool) -> void:
 	if not visible:
 		_walking = false
 		return
-	_target = _spot(GameState.get_parent_activity(parent_id), _spot(&"default", position))
+	_target = _spot(_pose_spot_id(GameState.get_parent_activity(parent_id)), _spot(&"default", position))
 	if not walk_in:
 		position = _target
 		_walking = false
@@ -116,8 +118,8 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	if not _walking:
-		if GameState.is_kept_awake(parent_id) != _shown_awake:
-			_stand()
+		if _pose_key() != _shown_pose:
+			_refresh(false)
 		return
 	_pose_offset = Vector2.ZERO
 	if GameState.is_parent_held(parent_id):
@@ -150,8 +152,8 @@ func _count_step(distance: float) -> void:
 			view.play_step(_steps.stream, global_position, step_volume_db)
 
 func _stand() -> void:
-	var activity := GameState.get_parent_activity(parent_id)
-	_shown_awake = GameState.is_kept_awake(parent_id)
+	var activity := _pose_spot_id(GameState.get_parent_activity(parent_id))
+	_shown_pose = _pose_key()
 	var anim := _spot_animation(activity)
 	if anim == &"" or frames == null or not frames.has_animation(anim):
 		anim = activity if frames and frames.has_animation(activity) else idle_animation
@@ -239,6 +241,21 @@ func _spot_node(spot_name: StringName) -> Node2D:
 		if spot and spot.matches(spot_name):
 			return spot
 	return spots.get_node_or_null(NodePath(spot_name)) as Node2D
+
+func _pose_spot_id(activity: StringName) -> StringName:
+	if hold_spot != &"" and GameState.is_parent_held(parent_id):
+		return hold_spot
+	if fallback_spot == &"":
+		return activity
+	var spot := _spot_node(activity)
+	if spot == null:
+		return fallback_spot
+	if spot is RoomSpot and String((spot as RoomSpot).animation).contains("sleep") and GameState.is_kept_awake(parent_id):
+		return fallback_spot
+	return activity
+
+func _pose_key() -> String:
+	return "%s %s" % [_pose_spot_id(GameState.get_parent_activity(parent_id)), GameState.is_kept_awake(parent_id)]
 
 func _night_offset(activity: StringName, anim: StringName) -> Vector2:
 	var spot := _spot_node(activity)

@@ -183,6 +183,9 @@ func mark_load(what: String) -> void:
 	_load_marks.append(entry)
 	print("[LOAD] ", entry)
 
+func note(what: String) -> void:
+	_note(what)
+
 func _note(what: String) -> void:
 	_last_event = what
 	_last_event_at = Time.get_ticks_msec()
@@ -194,8 +197,8 @@ func _record_hitch(delta: float) -> void:
 	_hitch_count += 1
 	var now := Time.get_ticks_msec()
 	var place := String(GameState.current_room) if GameState.is_in_room() else "hall"
-	var entry := "%.2f s at %.1f min: stage %d, %s, %s, %.1f s after %s" % [
-		delta, (now - _started_at) / 60000.0, GameState.story_stage, place,
+	var entry := "%.2f s at %.1f min (%s): stage %d, %s, %s, %.1f s after %s" % [
+		delta, (now - _started_at) / 60000.0, GameClock.get_time_text(), GameState.story_stage, place,
 		"astral" if GameState.in_astral else "living", (now - _last_event_at) / 1000.0, _last_event]
 	if _hitches.size() < MAX_HITCHES:
 		_hitches.append(entry)

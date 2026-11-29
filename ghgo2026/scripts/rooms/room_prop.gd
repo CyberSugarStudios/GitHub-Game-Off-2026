@@ -26,6 +26,7 @@ enum Anim { NONE, WOBBLE, TIP_OVER, FLICKER, FALL }
 @export var art: Node2D
 @export var done_reveal: CanvasItem
 @export var fall_distance: float = 300.0
+@export var fall_degrees: float = 25.0
 @export var fit_to_art: bool = true
 @export var art_always_visible: bool = false
 @export var active_texture: Texture2D
@@ -241,7 +242,7 @@ func _animate(anim: Anim, instant: bool) -> void:
 		Anim.FALL:
 			tween.tween_property(art, "position:y", _rest_position.y + fall_distance, 0.45) \
 				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			tween.parallel().tween_property(art, "rotation", _rest_rotation + deg_to_rad(25.0), 0.45)
+			tween.parallel().tween_property(art, "rotation", _rest_rotation + deg_to_rad(fall_degrees), 0.45)
 	if instant:
 		tween.custom_step(10.0)
 	else:

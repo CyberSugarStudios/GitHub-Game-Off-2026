@@ -153,6 +153,8 @@ position = Vector2(2442, 956)
 scale = Vector2(0.5, 0.5)
 frames = ExtResource("7_lgaq2")
 room_scale = 0.9
+fallback_spot = &"reading_and_sleeping"
+hold_spot = &"beside_bed"
 
 [node name="David" parent="Actors" unique_id=2141659692 node_paths=PackedStringArray("spots") instance=ExtResource("6_1y1r8")]
 position = Vector2(476, 978)
@@ -201,6 +203,10 @@ script = ExtResource("7_jpf7g")
 facing = 1
 night_offset = null
 
+[node name="BesideBed" type="Marker2D" parent="RoomSpots" unique_id=1615757114]
+position = Vector2(1820, 1085)
+script = ExtResource("7_jpf7g")
+
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
 z_index = 40
 
@@ -220,6 +226,8 @@ guarded_by = Array[StringName]([&"leanne"])
 caught_dialogue = ExtResource("9_lgaq2")
 caught_cue = "p3_leanne_catches_pills"
 art = NodePath("../../BackProps/PillBottle")
+fall_distance = 430.0
+fall_degrees = 90.0
 hint_stage = 3
 success_sound = ExtResource("10_crhs2")
 near_miss_sound = ExtResource("10_crhs2")
@@ -261,6 +269,7 @@ texture = ExtResource("18_ir5sm")
 texture_scale = 16.0
 script = ExtResource("19_j4kdq")
 lit_hours = Vector2(17, 23.5)
+on_while_awake = &"leanne"
 
 [node name="BedToggle" type="Node" parent="." unique_id=1113402938 node_paths=PackedStringArray("actor", "show_when_on", "hide_when_on")]
 script = ExtResource("35_tacht")

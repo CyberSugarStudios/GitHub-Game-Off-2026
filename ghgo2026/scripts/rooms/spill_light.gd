@@ -42,5 +42,4 @@ func _process(delta: float) -> void:
 	var blend := minf(delta * smoothing, 1.0)
 	if peak > 0.0:
 		light_color = light_color.lerp(Color(total.r / peak, total.g / peak, total.b / peak), blend)
-	light_energy = lerpf(light_energy, peak * brightness, blend)
-	visible = light_energy > 0.01
+	light_energy = maxf(lerpf(light_energy, peak * brightness, blend), 0.0001)
