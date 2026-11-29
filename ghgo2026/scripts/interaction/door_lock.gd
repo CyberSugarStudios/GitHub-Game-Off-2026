@@ -65,14 +65,15 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not transferring:
 		return
-	var wanted := minf(transfer_rate * delta, lock_bars - progress)
+	var limit := minf(lock_bars, GameState.max_bars)
+	var wanted := minf(transfer_rate * delta, limit - progress)
 	var spent := minf(wanted, GameState.energy)
 	if spent > 0.0:
 		GameState.try_spend(spent)
 		_set_progress(progress + spent)
 	if progress >= lock_bars - GameState.ENERGY_EPSILON:
 		_finish()
-	elif spent < wanted - GameState.ENERGY_EPSILON:
+	elif progress >= limit - GameState.ENERGY_EPSILON or spent < wanted - GameState.ENERGY_EPSILON:
 		_fail()
 
 func _finish() -> void:

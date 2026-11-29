@@ -125,6 +125,8 @@ const INTRO_FLAGS: Array[StringName] = [
 @export_group("Puzzle 5")
 @export var p5_accept_presses: int = 24
 @export var p5_light_seconds: float = 3.0
+@export var p5_bloom_color := Color(1.0, 0.97, 0.86)
+@export var p5_bloom_timeout: float = 30.0
 @export var p5_white_seconds: float = 0.5
 @export var p5_white_hold: float = 1.0
 @export var p5_to_black_seconds: float = 2.5
@@ -597,8 +599,8 @@ func _play_ending() -> void:
 		Music.play(ending_song, p5_light_seconds, 0.0, db_to_linear(ending_song_db))
 	else:
 		Music.stop(p5_light_seconds)
-	await wait(p5_light_seconds)
-	fade.color = Color(1.0, 1.0, 1.0, 0.0)
+	await _wait_for_bloom()
+	fade.color = Color(p5_bloom_color, 0.0)
 	var tween := create_tween()
 	tween.tween_property(fade, "color:a", 1.0, p5_white_seconds)
 	tween.tween_interval(p5_white_hold)
@@ -606,8 +608,20 @@ func _play_ending() -> void:
 	if p5_fight_audio:
 		Music.play(p5_fight_audio, p5_to_black_seconds)
 	GameState.set_controls_locked(false)
-	RenderingServer.set_default_clear_color(Color.WHITE)
+	RenderingServer.set_default_clear_color(p5_bloom_color)
 	get_tree().change_scene_to_file(CREDITS_SCENE)
+
+func _wait_for_bloom() -> void:
+	var state := {"done": false}
+	var on_event := func(id: StringName) -> void:
+		if id == &"door_bloomed":
+			state["done"] = true
+	Events.story_event.connect(on_event)
+	var waited := 0.0
+	while not state["done"] and waited < p5_bloom_timeout:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	Events.story_event.disconnect(on_event)
 
 func _debug_jump_to_finale() -> void:
 	while GameState.max_bars < 5:

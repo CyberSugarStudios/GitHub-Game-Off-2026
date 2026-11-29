@@ -142,8 +142,6 @@ func _entry_block_reason() -> String:
 		return "It won't let me near..."
 	if lock.transferring:
 		return "Using energy..."
-	if is_locked() and GameState.max_bars < lock.lock_bars:
-		return too_weak_text
 	var reason := super.get_block_reason()
 	if reason != "":
 		return reason
