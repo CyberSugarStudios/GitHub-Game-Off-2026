@@ -6,22 +6,25 @@ const ALLURA := preload("res://assets/fonts/Allura-Regular.ttf")
 const TEAL := Color(0.4392157, 0.6862745, 0.6392157)
 
 @export var links: PackedStringArray = [
+	"# Repo",
+	"Interim|https://github.com/CyberSugarStudios/GitHub-Game-Off-2026",
 	"# CyberSugar Studios",
 	"Website|https://cybersugarstudios.com",
 	"itch.io|https://cybersugarstudios.itch.io",
 	"",
 	"# Team Links",
-	"Phrenix|",
-	"Sunny Bee|",
-	"KatyaArt132|",
-	"Lee Campos|",
-	"Rhys Cassidy|",
-	"Jura Leopold|",
+	"Charlie|https://www.linkedin.com/in/charlie-vaughn/",
+	"Phrenix|https://itch.io/profile/phr3nix",
+	"Sunny Bee|https://www.tiktok.com/@sunny_b.e.e",
+	"KatyaArt132|https://www.tiktok.com/@katyaart132",
+	"Lee Campos|https://www.tiktok.com/@_lee_camposss",
+	"Rhys Cassidy|https://www.tiktok.com/@rhys23871",
+	"Jura Leopold|https://www.tiktok.com/@creature.featured",
 	"",
 	"# Featured Musicians",
-	"Faye Ophelia|https://beacons.ai/fayeophelia",
-	"Joe Leytrick|https://www.instagram.com/joeleytrick",
-	"Ayleen Valentine|linktr.ee/ayleenvalentine",
+	"Faye Ophelia|https://www.tiktok.com/@undertheboards",
+	"Joe Leytrick|https://www.tiktok.com/@joeleytrick",
+	"Ayleen Valentine|https://www.tiktok.com/@ayleenvalentine",
 ]
 @export var heading_size: int = 44
 @export var group_gap: float = 18.0

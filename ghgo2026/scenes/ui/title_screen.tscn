@@ -266,6 +266,8 @@ offset_bottom = -16.460022
 grow_horizontal = 2
 grow_vertical = 0
 text = "CLOSE"
+select_volume_db = 6.0
+hover_volume_db = null
 
 [node name="CreditsLayout" type="MarginContainer" parent="CreditsMenu" unique_id=767803622]
 anchors_preset = 15
@@ -413,9 +415,13 @@ grow_vertical = 2
 [node name="ConfirmCloseButton" parent="ConfirmClosePopUp/ConfirmCloseBackground/ConfirmCloseButtons" unique_id=1804488564 instance=ExtResource("6_cfe2f")]
 layout_mode = 2
 text = "CONFIRM"
+select_volume_db = 6.0
+hover_volume_db = null
 
 [node name="CancelCloseButton" parent="ConfirmClosePopUp/ConfirmCloseBackground/ConfirmCloseButtons" unique_id=825685830 instance=ExtResource("6_cfe2f")]
 layout_mode = 2
 text = "CANCEL"
+select_volume_db = 6.0
+hover_volume_db = null
 
 [editable path="MP3Player"]
