@@ -33,12 +33,13 @@
 [ext_resource type="Script" uid="uid://byaff13r4lxs2" path="res://scripts/rooms/room_light.gd" id="15_mnsc7"]
 [ext_resource type="Script" uid="uid://c8mgegcpjhxpp" path="res://scripts/rooms/door_light.gd" id="17_8mmjm"]
 [ext_resource type="Script" uid="uid://64251ac00xvj" path="res://scripts/rooms/outline_circle.gd" id="19_cs0md"]
-[ext_resource type="AudioStream" uid="uid://dg6oeyk5btt81" path="res://assets/audio/sfx/varied/TV on.wav" id="27_bqn76"]
-[ext_resource type="AudioStream" uid="uid://wtu22l8h3tff" path="res://assets/audio/sfx/varied/TV off.wav" id="28_cs0md"]
 [ext_resource type="Script" uid="uid://b76k2cuuruw1m" path="res://scripts/rooms/activity_sounds.gd" id="28_x2u51"]
 [ext_resource type="AudioStream" uid="uid://dmdaio4iqtyap" path="res://assets/audio/sfx/varied2/Can sip 2.wav" id="29_e3ptr"]
 [ext_resource type="AudioStream" uid="uid://ut1fobxnlk84" path="res://assets/audio/sfx/varied2/Can sip 3.wav" id="30_bqn76"]
 [ext_resource type="AudioStream" uid="uid://qart6dupwej8" path="res://assets/audio/sfx/varied2/Can sip 4.wav" id="31_cs0md"]
+[ext_resource type="AudioStream" uid="uid://88wk6b8iovfi" path="res://assets/audio/sfx/TV/TV ON.wav" id="33_c4g5n"]
+[ext_resource type="AudioStream" uid="uid://cflsnthdjbm8s" path="res://assets/audio/sfx/TV/TV OFF.wav" id="34_6wjnl"]
+[ext_resource type="AudioStream" uid="uid://cxka5lflrmtah" path="res://assets/audio/sfx/TV/tv_ambience_loop.ogg" id="35_6wjnl"]
 
 [node name="LivingRoom" type="Node2D" unique_id=1374467056]
 script = ExtResource("1_oy7wu")
@@ -412,6 +413,7 @@ facing = 1
 also_for = Array[StringName]([&"watching_tv_and_drinking", &"drinking_and_tv", &"drinking_and_watching_tv_then_falling_asleep", &"sleeping"])
 animation = &"sitting"
 night_animation = &"sleeping"
+night_offset = null
 seat = NodePath("../../BackProps/Recliner")
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
@@ -419,12 +421,14 @@ metadata/_custom_type_script = "uid://26eyobriow6j"
 position = Vector2(1928, 980)
 script = ExtResource("12_8llds")
 facing = 2
+night_offset = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
 [node name="ArrivingHomeStart" type="Marker2D" parent="RoomSpots" unique_id=1117142889]
 position = Vector2(412, 1084)
 script = ExtResource("12_8llds")
 facing = 2
+night_offset = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
 [node name="RoomDepth" type="Node2D" parent="." unique_id=845349053]
@@ -479,8 +483,9 @@ needs_activity = "watching_tv"
 tv_flicker = true
 power_target = &"tv"
 off_when_asleep_sober = true
-on_sound = ExtResource("27_bqn76")
-off_sound = ExtResource("28_cs0md")
+on_sound = ExtResource("33_c4g5n")
+off_sound = ExtResource("34_6wjnl")
+on_loop = ExtResource("35_6wjnl")
 
 [node name="DoorLight" type="Polygon2D" parent="." unique_id=1829461519]
 z_index = 35

@@ -21,6 +21,8 @@ const ACTORS_Z := 20
 @export var patch_length := Vector2(0.45, 1.1)
 @export var patch_reach: float = 0.0
 @export var patch_lights_actors: bool = true
+@export_range(0.0, 1.0) var sill_min_fill: float = 0.25
+@export var sill_offset: float = 0.0
 
 @onready var sky: CanvasItem = get_node_or_null("Sky")
 @onready var window_light: PointLight2D = get_node_or_null("Light")
@@ -82,9 +84,14 @@ func _build_patch() -> void:
 	if not patch_lights_actors:
 		_patch.range_z_max = ACTORS_Z - 1
 	var center_px := Vector2(lit.position) + Vector2(lit.size) * 0.5
-	var fit := _fit_sill(columns, center_px.x)
+	var tallest := 0
+	for column in columns:
+		tallest = maxi(tallest, column.z - column.y + 1)
+	var sill_columns := columns.filter(func(column: Vector3i) -> bool:
+		return column.z - column.y + 1 >= tallest * sill_min_fill)
+	var fit := _fit_sill(sill_columns, center_px.x)
 	_center = center_px / px
-	_sill = (fit.x + 1.0) / px.y
+	_sill = (fit.x + 1.0) / px.y + sill_offset
 	_slope = fit.y
 	_height = _sill - lit.position.y / px.y
 	room.add_child(_patch)

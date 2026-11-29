@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://cb36ouwmoyceb" path="res://assets/textures/light_mask.webp" id="18_ir5sm"]
 [ext_resource type="Script" uid="uid://byaff13r4lxs2" path="res://scripts/rooms/room_light.gd" id="19_j4kdq"]
 [ext_resource type="Texture2D" uid="uid://c1gnwiv8ko4fk" path="res://assets/sprites/rooms/parents_bedroom/closet_door_open.webp" id="19_j4y6t"]
+[ext_resource type="Script" uid="uid://dfcnhal0kkkxr" path="res://scripts/rooms/activity_toggle.gd" id="35_tacht"]
 
 [node name="ParentBedroom" type="Node2D" unique_id=1374467056]
 script = ExtResource("1_dymt4")
@@ -43,6 +44,7 @@ room_id = &"parent_bedroom"
 position = Vector2(3753.9998, 207.99998)
 scale = Vector2(0.64064777, 1.3756787)
 pane_mask = ExtResource("3_y68l3")
+sill_min_fill = 0.6
 
 [node name="Backdrop" parent="WindowView" index="0" unique_id=1525624591]
 texture = ExtResource("3_23rnn")
@@ -81,65 +83,66 @@ z_index = 10
 
 [node name="BedsideTable" type="Sprite2D" parent="BackProps" unique_id=855732908]
 position = Vector2(3493.5, 908.49994)
-scale = Vector2(0.28203434, 0.28449965)
+scale = Vector2(0.8573331, 0.8648272)
 texture = ExtResource("9_8mxea")
 
 [node name="Bed" type="Node2D" parent="BackProps" unique_id=1352236048]
 position = Vector2(369, -22)
 
 [node name="BedHeadboard" type="Sprite2D" parent="BackProps/Bed" unique_id=1586086374]
-position = Vector2(2083, 651)
-scale = Vector2(0.5284017, 0.5361781)
+position = Vector2(2259, 708)
+scale = Vector2(0.5489844, 0.55706376)
 texture = ExtResource("10_tacht")
 
 [node name="BedAwake" type="Sprite2D" parent="BackProps/Bed" unique_id=1323453936]
-position = Vector2(2154, 904.00006)
-scale = Vector2(0.53259814, 0.4911243)
+position = Vector2(2317.0457, 903.546)
+scale = Vector2(0.69398934, 0.63994783)
 texture = ExtResource("11_7gdfw")
 
 [node name="BedAsleepBottom" type="Sprite2D" parent="BackProps/Bed" unique_id=568810055]
 visible = false
-position = Vector2(1809.9999, 629)
+position = Vector2(2013.9999, 677)
 scale = Vector2(0.5390853, 0.52884614)
 texture = ExtResource("12_tnem0")
 
 [node name="BedAsleepTop" type="Sprite2D" parent="BackProps/Bed" unique_id=604235024]
 visible = false
-position = Vector2(2166, 922.99036)
-scale = Vector2(0.5390853, 0.49338347)
+z_index = 15
+position = Vector2(2317.5, 926.5)
+scale = Vector2(0.69091785, 0.6322981)
 texture = ExtResource("13_dfwn5")
 
 [node name="PillBottle" type="Sprite2D" parent="BackProps" unique_id=1232314537]
 position = Vector2(3440, 667)
-scale = Vector2(0.0616105, 0.06161051)
+scale = Vector2(0.3392432, 0.33924326)
 texture = ExtResource("14_hvdqf")
 
 [node name="GlassOfWater" type="Sprite2D" parent="BackProps" unique_id=1086029140]
 position = Vector2(3530, 658.00006)
-scale = Vector2(0.064147696, 0.06843406)
+scale = Vector2(0.35321373, 0.37681553)
 texture = ExtResource("15_h5en6")
 
 [node name="Closet" type="Node2D" parent="BackProps" unique_id=336852086]
 
 [node name="ClosetInside" type="Sprite2D" parent="BackProps/Closet" unique_id=425069415]
 position = Vector2(871, 672.5)
-scale = Vector2(0.530955, 0.53262407)
+scale = Vector2(0.7229332, 0.7252057)
 texture = ExtResource("16_iqijs")
 
 [node name="GunSafe" type="Sprite2D" parent="BackProps/Closet" unique_id=813110056]
 position = Vector2(848.5, 920.00006)
-scale = Vector2(0.14363275, 0.15270565)
+scale = Vector2(0.53767484, 0.57163835)
 texture = ExtResource("17_66l8l")
 
 [node name="ClosetDoorClosed" type="Sprite2D" parent="BackProps/Closet" unique_id=1194358856]
 position = Vector2(868, 681)
-scale = Vector2(0.38654009, 0.37559682)
+scale = Vector2(0.7260171, 0.705463)
 texture = ExtResource("18_cd5nx")
 
 [node name="ClosetDoorOpen" type="Sprite2D" parent="BackProps/Closet" unique_id=266474754]
 visible = false
 position = Vector2(514.6915, 720.56104)
-scale = Vector2(0.43556082, 0.44479054)
+scale = Vector2(0.79965085, 0.8165958)
 texture = ExtResource("19_j4y6t")
 
 [node name="Actors" type="Node2D" parent="." unique_id=843174555]
@@ -149,12 +152,14 @@ z_index = 20
 position = Vector2(2442, 956)
 scale = Vector2(0.5, 0.5)
 frames = ExtResource("7_lgaq2")
+room_scale = 0.9
 
 [node name="David" parent="Actors" unique_id=2141659692 node_paths=PackedStringArray("spots") instance=ExtResource("6_1y1r8")]
 position = Vector2(476, 978)
 scale = Vector2(0.5, 0.5)
 parent_id = &"david"
 spots = NodePath("../../RoomSpots")
+room_scale = 0.9
 
 [node name="FrontProps" type="Node2D" parent="." unique_id=373642652]
 z_index = 30
@@ -165,25 +170,36 @@ z_index = 30
 position = Vector2(780, 1073)
 script = ExtResource("7_jpf7g")
 facing = 1
+night_offset = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
-position = Vector2(2172, 848)
+position = Vector2(2323, 956)
 script = ExtResource("7_jpf7g")
 facing = 1
-also_for = Array[StringName]([&"reading_and_then_sleeping"])
+also_for = Array[StringName]([&"reading_and_then_sleeping", &"reading"])
 animation = &"reading"
 night_animation = &"sleeping"
+night_hours = Vector2(22, 6)
+night_offset = Vector2(-16, 114)
+
+[node name="Sleeping" type="Marker2D" parent="RoomSpots" unique_id=1678017987]
+position = Vector2(2307, 1070)
+script = ExtResource("7_jpf7g")
+facing = 1
+animation = &"sleeping"
 night_hours = Vector2(22, 6)
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
 position = Vector2(846, 1071)
 script = ExtResource("7_jpf7g")
 facing = 2
+night_offset = null
 
 [node name="FightGunLeanne" type="Marker2D" parent="RoomSpots" unique_id=951712411]
 position = Vector2(1452, 1082)
 script = ExtResource("7_jpf7g")
 facing = 1
+night_offset = null
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
 z_index = 40
@@ -211,6 +227,8 @@ prompt_text = "Nudge"
 from_stage = 3
 
 [node name="OutlineShape" type="Polygon2D" parent="Hotspots/PillBottleProp" unique_id=1730550273]
+position = Vector2(369, -23)
+scale = Vector2(1.0001053, 1.0012157)
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(3059, 644, 3082, 644, 3084, 651, 3089, 651, 3093, 654, 3093, 659, 3095, 663, 3095, 665, 3092, 666, 3092, 720, 3093, 723, 3093, 726, 3089, 730, 3083, 733, 3071, 734, 3061, 734, 3054, 731, 3051, 729, 3049, 728, 3049, 679, 3048, 677, 3048, 666, 3046, 665, 3046, 661, 3048, 659, 3050, 653, 3056, 651)
 
@@ -226,7 +244,7 @@ observe_cue = "gun_safe"
 
 [node name="OutlineShape" type="Polygon2D" parent="Hotspots/GunSafe" unique_id=930269447]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(65, 1, 285, 1, 288, 183, 246, 201, -1, 203, 0, 26)
+polygon = PackedVector2Array(69, 6, 277, 6, 281, 179, 241, 196, 7, 197, 7, 30)
 
 [node name="SafePins" type="Node" parent="." unique_id=1610032624]
 script = ExtResource("13_h4mvv")
@@ -243,5 +261,20 @@ texture = ExtResource("18_ir5sm")
 texture_scale = 16.0
 script = ExtResource("19_j4kdq")
 lit_hours = Vector2(17, 23.5)
+
+[node name="BedToggle" type="Node" parent="." unique_id=1113402938 node_paths=PackedStringArray("actor", "show_when_on", "hide_when_on")]
+script = ExtResource("35_tacht")
+actor = NodePath("../Actors/Leanne")
+animations = Array[StringName]([&"sleeping"])
+show_when_on = [NodePath("../BackProps/Bed/BedAsleepBottom"), NodePath("../BackProps/Bed/BedAsleepTop")]
+hide_when_on = [NodePath("../BackProps/Bed/BedAwake")]
+
+[node name="ClosetToggle" type="Node" parent="." unique_id=765174460 node_paths=PackedStringArray("show_when_on", "hide_when_on")]
+script = ExtResource("35_tacht")
+parent_id = &"david"
+activities = Array[String](["opening_safe", "fight_gun"])
+from_stage = 4
+show_when_on = [NodePath("../BackProps/Closet/ClosetDoorOpen")]
+hide_when_on = [NodePath("../BackProps/Closet/ClosetDoorClosed")]
 
 [editable path="WindowView"]
