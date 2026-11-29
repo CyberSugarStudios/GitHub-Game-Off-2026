@@ -376,8 +376,8 @@ func _show_shift_hint() -> void:
 	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	prompt.offset_top = -240.0
-	prompt.offset_bottom = -240.0
+	prompt.offset_top = subtitle.offset_top - 16.0
+	prompt.offset_bottom = subtitle.offset_top - 16.0
 	prompt.modulate.a = 0.0
 	prompt.create_tween().tween_property(prompt, "modulate:a", 1.0, 0.6)
 
