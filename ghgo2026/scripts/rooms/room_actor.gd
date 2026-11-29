@@ -108,6 +108,11 @@ func _refresh(walk_in: bool) -> void:
 	var approach := _approach_for(pose_id)
 	var same_approach := approach != null and was_here and _approach_for(_last_pose_id) == approach
 	_last_pose_id = pose_id
+	if same_approach and _walking and walk_in:
+		_snap_target = _target
+		_snap_after = true
+		_target = (get_parent() as Node2D).to_local(approach.global_position)
+		return
 	if not walk_in or same_approach:
 		position = _target
 		_walking = false

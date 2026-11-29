@@ -38,6 +38,7 @@ extends Node
 static var _hinted_rooms: Dictionary = {}
 var _key_tween: Tween
 var _hold_hints := false
+var _hinted_instance: Room
 var _exit_tween: Tween
 
 var _room: Room = null
@@ -189,6 +190,9 @@ func _reveal_exit() -> void:
 	holder.queue_free()
 
 func _show_key_hints(room_id: StringName) -> void:
+	if _room != null and _room == _hinted_instance:
+		return
+	_hinted_instance = _room
 	if _key_tween:
 		_key_tween.kill()
 	key_hints.modulate.a = 0.0
@@ -196,11 +200,10 @@ func _show_key_hints(room_id: StringName) -> void:
 	var in_intro := not GameState.has_flag(StoryDirector.INTRO_DONE) and room_id == intro_room
 	var shown: int = _hinted_rooms.get(room_id, 0)
 	var always := Settings.always_show_hints
-	if not in_intro and shown >= 1 and not always:
+	if shown >= (2 if in_intro else 1) and not always:
 		return
-	if not in_intro:
-		_hinted_rooms[room_id] = shown + 1
-	_hold_hints = in_intro or always
+	_hinted_rooms[room_id] = shown + 1
+	_hold_hints = (in_intro and shown == 0) or always
 	while GameState.controls_locked or _busy:
 		await get_tree().process_frame
 	if _room == null or GameState.current_room != room_id:

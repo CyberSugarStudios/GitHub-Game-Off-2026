@@ -343,7 +343,11 @@ func _show_shift_hint() -> void:
 	if GameState.has_flag(SHIFT_HINT_FLAG) or is_instance_valid(_shift_hint):
 		return
 	while GameState.controls_locked or not GameState.shift_allowed:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	if GameState.has_flag(SHIFT_HINT_FLAG) or is_instance_valid(_shift_hint):
 		return
 	var prompt := _hint_prompt("Shift", "Cross between planes")
@@ -358,7 +362,7 @@ func _show_shift_hint() -> void:
 	prompt.create_tween().tween_property(prompt, "modulate:a", 1.0, 0.6)
 
 func _on_plane_changed_for_shift(in_astral: bool) -> void:
-	if not in_astral or GameState.has_flag(SHIFT_HINT_FLAG):
+	if not in_astral or not GameState.has_flag(StoryDirector.INTRO_DONE) or GameState.has_flag(SHIFT_HINT_FLAG):
 		return
 	GameState.set_flag(SHIFT_HINT_FLAG)
 	if is_instance_valid(_shift_hint):

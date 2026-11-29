@@ -54,8 +54,10 @@ func _ready() -> void:
 
 func open() -> void:
 	_opening = false
+	_since_turn = 0.0
 	for i in _digits.size():
 		_digits[i] = 0
+		_touched[i] = false
 		_labels[i].text = "0"
 		_labels[i].position.y = 0.0
 		_labels[i].modulate.a = 1.0
@@ -94,9 +96,8 @@ func _build() -> void:
 	_root.add_child(body)
 	for i in dial_centers.size():
 		_root.add_child(_make_dial(i, Vector2(0.0, _top) + dial_centers[i] - dial_size * 0.5))
-	for i in _digits.size():
-		_digits[i] = 0
-		_labels[i].text = "0"
+		_digits.append(0)
+		_touched.append(false)
 
 func _make_dial(index: int, at: Vector2) -> Button:
 	var dial := Button.new()

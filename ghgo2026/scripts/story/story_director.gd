@@ -433,7 +433,8 @@ func _p3_drink_time(at: int) -> void:
 			return
 	_update_david_sedated()
 	GameState.set_flag(&"david_sober_tonight")
-	if not _skipping:
+	if not _skipping and not GameState.has_flag(&"david_no_beer_said"):
+		GameState.set_flag(&"david_no_beer_said")
 		say_in_background("p3_david_no_beer", PUZZLE_3)
 
 func _update_david_sedated() -> void:
@@ -457,7 +458,8 @@ func _p3_pill_time(at: int) -> void:
 	if _p3_running and GameState.has_flag(&"pills_hidden"):
 		_p3_pills_missed = true
 		GameState.clear_flag(&"leanne_sedated")
-		if not _skipping:
+		if not _skipping and not GameState.has_flag(&"leanne_no_pills_said"):
+			GameState.set_flag(&"leanne_no_pills_said")
 			say_in_background("p3_leanne_no_pills", PUZZLE_3)
 	else:
 		_p3_medicated = true
@@ -470,6 +472,8 @@ func _p3_new_day(_at: int = 0) -> void:
 		GameState.clear_flag(&"pills_hidden")
 	_p3_pills_missed = false
 	GameState.clear_flag(&"david_sober_tonight")
+	GameState.clear_flag(&"david_no_beer_said")
+	GameState.clear_flag(&"leanne_no_pills_said")
 	for can in p3_beer_cans:
 		GameState.clear_flag(can)
 

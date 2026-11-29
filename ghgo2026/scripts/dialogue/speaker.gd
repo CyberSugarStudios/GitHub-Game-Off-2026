@@ -31,6 +31,9 @@ static func muffled_bus() -> StringName:
 static func doorway_bus() -> StringName:
 	return _filtered_bus(DOORWAY_BUS, &"Voices", 2500.0, -3.0)
 
+static func sfx_muffled_bus() -> StringName:
+	return _filtered_bus(&"SFXMuffled", &"SFX", 700.0, -6.0)
+
 static func sfx_doorway_bus() -> StringName:
 	return _filtered_bus(SFX_DOORWAY_BUS, &"SFX", 2000.0, -4.0)
 
