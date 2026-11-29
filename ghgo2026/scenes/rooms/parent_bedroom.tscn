@@ -173,14 +173,21 @@ facing = 1
 night_offset = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
-position = Vector2(2337, 792)
+position = Vector2(2323, 956)
 script = ExtResource("7_jpf7g")
 facing = 1
-also_for = Array[StringName]([&"reading_and_then_sleeping"])
+also_for = Array[StringName]([&"reading_and_then_sleeping", &"reading"])
 animation = &"reading"
 night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
-night_offset = Vector2(0, 265)
+night_offset = Vector2(-16, 114)
+
+[node name="Sleeping" type="Marker2D" parent="RoomSpots" unique_id=1678017987]
+position = Vector2(2307, 1070)
+script = ExtResource("7_jpf7g")
+facing = 1
+animation = &"sleeping"
+night_hours = Vector2(22, 6)
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
 position = Vector2(846, 1071)
