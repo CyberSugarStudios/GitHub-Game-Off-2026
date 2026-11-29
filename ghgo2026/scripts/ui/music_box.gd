@@ -15,6 +15,8 @@ const KEY_PROMPT := preload("res://scenes/ui/key_prompt.tscn")
 @export var wind_sound: AudioStream = preload("res://assets/audio/sfx/varied/winding.mp3")
 @export var wind_volume_db: float = 6.0
 @export var rewind_after_seconds: float = 0.0
+@export var wind_sound_start: float = 0.6
+@export var lullaby_fade_out: float = 1.5
 
 @onready var art: AnimatedSprite2D = $TextureRect
 
@@ -43,13 +45,17 @@ func _ready() -> void:
 	_wind_prompt.show_prompt("W", "Wind it up", "Hold")
 	_wind_prompt.visible = false
 	add_child(_wind_prompt)
-	_wind_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_wind_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_wind_prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_wind_prompt.offset_top = -40.0
-	_wind_prompt.offset_bottom = -40.0
-	_wind_prompt.offset_left = 240.0
-	_wind_prompt.offset_right = 240.0
+	var back := $BackButton as Control
+	_wind_prompt.anchor_left = back.anchor_right
+	_wind_prompt.anchor_right = back.anchor_right
+	_wind_prompt.anchor_top = (back.anchor_top + back.anchor_bottom) * 0.5
+	_wind_prompt.anchor_bottom = _wind_prompt.anchor_top
+	_wind_prompt.offset_left = 40.0
+	_wind_prompt.offset_right = 40.0
+	_wind_prompt.offset_top = back.offset_top
+	_wind_prompt.offset_bottom = back.offset_top
+	_wind_prompt.grow_horizontal = Control.GROW_DIRECTION_END
+	_wind_prompt.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_wind_ring = FocusRing.new()
 	_wind_ring.listen_to_events = false
 	_wind_ring.radius = 30.0
@@ -103,7 +109,7 @@ func _start_winding() -> void:
 	_stop_lullaby()
 	art.speed_scale = wind_speed
 	art.play_backwards()
-	_tick.play()
+	_tick.play(wind_sound_start)
 
 func _stop_winding() -> void:
 	if not _winding:
@@ -130,7 +136,7 @@ func _stop_lullaby() -> void:
 	if not _lullaby.playing:
 		return
 	_fade = create_tween()
-	_fade.tween_property(_lullaby, "volume_db", -40.0, music_fade * 0.5)
+	_fade.tween_property(_lullaby, "volume_linear", 0.0, lullaby_fade_out)
 	_fade.tween_callback(_lullaby.stop)
 	Music.duck(false, music_fade)
 

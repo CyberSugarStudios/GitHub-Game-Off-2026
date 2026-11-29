@@ -174,7 +174,7 @@ script = ExtResource("7_jpf7g")
 facing = 1
 night_offset = null
 
-[node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
+[node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648 node_paths=PackedStringArray("approach")]
 position = Vector2(2323, 956)
 script = ExtResource("7_jpf7g")
 facing = 1
@@ -183,13 +183,15 @@ animation = &"reading"
 night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
 night_offset = Vector2(-16, 114)
+approach = NodePath("../BesideBed")
 
-[node name="Sleeping" type="Marker2D" parent="RoomSpots" unique_id=1678017987]
+[node name="Sleeping" type="Marker2D" parent="RoomSpots" unique_id=1678017987 node_paths=PackedStringArray("approach")]
 position = Vector2(2307, 1070)
 script = ExtResource("7_jpf7g")
 facing = 1
 animation = &"sleeping"
 night_hours = Vector2(22, 6)
+approach = NodePath("../BesideBed")
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
 position = Vector2(846, 1071)
@@ -205,6 +207,10 @@ night_offset = null
 
 [node name="BesideBed" type="Marker2D" parent="RoomSpots" unique_id=1615757114]
 position = Vector2(1820, 1085)
+script = ExtResource("7_jpf7g")
+
+[node name="Door" type="Marker2D" parent="RoomSpots" unique_id=686384176]
+position = Vector2(1500, 1120)
 script = ExtResource("7_jpf7g")
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
@@ -226,7 +232,7 @@ guarded_by = Array[StringName]([&"leanne"])
 caught_dialogue = ExtResource("9_lgaq2")
 caught_cue = "p3_leanne_catches_pills"
 art = NodePath("../../BackProps/PillBottle")
-fall_distance = 430.0
+fall_distance = 450.0
 fall_degrees = 90.0
 hint_stage = 3
 success_sound = ExtResource("10_crhs2")

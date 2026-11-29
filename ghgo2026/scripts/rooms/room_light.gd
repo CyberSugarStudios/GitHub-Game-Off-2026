@@ -25,6 +25,8 @@ const DAY_NIGHT := preload("res://resources/day_night_palette.tres")
 @export var off_sound: AudioStream
 @export var on_while_awake: StringName
 @export var on_loop: AudioStream
+@export var hall_loop_db: float = -8.0
+@export var switch_volume_db: float = 0.0
 @export var loop_volume_db: float = -12.0
 @export var loop_fade_db: float = 60.0
 
@@ -38,6 +40,7 @@ var _flicker_energy := 1.0
 var _was_on := false
 var _switch_sound: AudioStreamPlayer
 var _loop: AudioStreamPlayer
+var _room: Room
 
 func _ready() -> void:
 	var node := get_parent()
@@ -45,6 +48,7 @@ func _ready() -> void:
 		node = node.get_parent()
 	if node:
 		_room_id = (node as Room).room_id
+		_room = node as Room
 	Events.power_used.connect(_on_power_used)
 	GameState.parent_activity_changed.connect(
 		func(_parent_id: StringName, _activity: StringName) -> void:
@@ -61,6 +65,7 @@ func _ready() -> void:
 	if on_sound or off_sound:
 		_switch_sound = AudioStreamPlayer.new()
 		_switch_sound.bus = &"SFX"
+		_switch_sound.volume_db = switch_volume_db
 		add_child(_switch_sound)
 
 func _process(delta: float) -> void:
@@ -105,10 +110,14 @@ func _dozed_off(parent_id: StringName) -> bool:
 func _update_loop(switched_on: bool, delta: float) -> void:
 	if _loop == null:
 		return
-	var wanted := switched_on and GameState.current_room == _room_id
+	var inside := _room != null and not _room.is_preview and GameState.current_room == _room_id
+	var from_hall := _room != null and _room.is_preview and not GameState.is_in_room()
+	var wanted := switched_on and (inside or from_hall)
+	_loop.bus = Speaker.sfx_doorway_bus() if from_hall else &"SFX"
 	if wanted and not _loop.playing:
-		_loop.play(randf() * on_loop.get_length())
-	_loop.volume_db = move_toward(_loop.volume_db, loop_volume_db if wanted else -60.0, loop_fade_db * delta)
+		_loop.play(fmod(Time.get_ticks_msec() / 1000.0, on_loop.get_length()))
+	var level := loop_volume_db + (hall_loop_db if from_hall else 0.0)
+	_loop.volume_db = move_toward(_loop.volume_db, level if wanted else -60.0, loop_fade_db * delta)
 	if not wanted and _loop.playing and _loop.volume_db <= -59.0:
 		_loop.stop()
 
