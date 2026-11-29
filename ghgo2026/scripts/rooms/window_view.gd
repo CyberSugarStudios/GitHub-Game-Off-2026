@@ -139,18 +139,29 @@ func _find_room() -> Room:
 	return node as Room
 
 func _default_sky() -> Gradient:
-	var navy := Color("#0f1738ff")
-	var purple := Color("#33245aff")
-	var pink := Color("#992f7eff")
-	var orange := Color("#ff8033ff")
-	var yellow := Color("#fed58fff")
-	var brightYellow := Color("#fcfee1ff")
-	var lightBlue := Color("#c9fdfcff")
-	var blue := Color("#6acceeff")
-	var brightBlue := Color("#02b0fcff")
+	var midnight := Color("#090f20ff")
+	var night := Color("#111a30ff")
+	var indigo := Color("#252d4cff")
+	var dawnBlue := Color("#8298b0ff")
+	var softGold := Color("#d9b9b0ff")
+	var paleGold := Color("#e8c9c0ff")
+	var warmCream := Color("#f1ddd6ff")
+	var morningBlue := Color("#c4e1f0ff")
+	var paleBlue := Color("#a8d3eaff")
+	var skyBlue := Color("#80b5d8ff")
+	var daytimeBlue := Color("#76acd2ff")
+	var afternoonBlue := Color("#729fc3ff")
+	var sunsetBlue := Color("#c995aaff")
+	var sunsetLavender := Color("#e8a9baff")
+	var sunsetPink := Color("#d99ac5ff")
+	var softMauve := Color("#c69bd0ff")
+	var eveningPurple := Color("#786b9fff")
+	var eveningIndigo := Color("#41466fff")
+
 	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.06, 0.12, 0.18, 0.24, 0.29, 0.35, 0.41, 0.47, 0.53, 0.59, 0.65, 0.71, 0.76, 0.82, 0.88, 0.94, 1.0])
-	gradient.colors = PackedColorArray([navy, purple, pink, orange, yellow, brightYellow, lightBlue, blue, brightBlue])
+	gradient.offsets = PackedFloat32Array([0.0, 0.16, 0.185, 0.205, 0.225, 0.245, 0.265, 0.285, 0.31, 0.34, 0.39, 0.46, 0.56, 0.65, 0.68, 0.695, 0.71, 0.725, 0.74, 0.755, 0.77, 0.79, 0.82, 0.90, 0.95, 1.0])
+	gradient.colors = PackedColorArray([midnight, midnight, night, indigo, dawnBlue, softGold, paleGold, warmCream, morningBlue, paleBlue, skyBlue, daytimeBlue, daytimeBlue, afternoonBlue, afternoonBlue, sunsetBlue, sunsetLavender, sunsetPink, softMauve, Color("#aa8fc4ff"), Color("#8878adff"), eveningPurple, eveningIndigo, night, night, midnight])
+
 	return gradient
 
 func _process(_delta: float) -> void:
