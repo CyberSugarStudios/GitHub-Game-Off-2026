@@ -45,7 +45,6 @@ position = Vector2(3753.9998, 207.99998)
 scale = Vector2(0.64064777, 1.3756787)
 pane_mask = ExtResource("3_y68l3")
 sill_min_fill = 0.6
-sill_offset = 40.0
 
 [node name="Backdrop" parent="WindowView" index="0" unique_id=1525624591]
 texture = ExtResource("3_23rnn")
@@ -174,14 +173,14 @@ facing = 1
 night_offset = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648]
-position = Vector2(2337, 842)
+position = Vector2(2337, 792)
 script = ExtResource("7_jpf7g")
 facing = 1
 also_for = Array[StringName]([&"reading_and_then_sleeping"])
 animation = &"reading"
 night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
-night_offset = Vector2(7.355, 900)
+night_offset = Vector2(0, 265)
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
 position = Vector2(846, 1071)
@@ -221,6 +220,8 @@ prompt_text = "Nudge"
 from_stage = 3
 
 [node name="OutlineShape" type="Polygon2D" parent="Hotspots/PillBottleProp" unique_id=1730550273]
+position = Vector2(369, -23)
+scale = Vector2(1.0001053, 1.0012157)
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(3059, 644, 3082, 644, 3084, 651, 3089, 651, 3093, 654, 3093, 659, 3095, 663, 3095, 665, 3092, 666, 3092, 720, 3093, 723, 3093, 726, 3089, 730, 3083, 733, 3071, 734, 3061, 734, 3054, 731, 3051, 729, 3049, 728, 3049, 679, 3048, 677, 3048, 666, 3046, 665, 3046, 661, 3048, 659, 3050, 653, 3056, 651)
 
@@ -236,7 +237,7 @@ observe_cue = "gun_safe"
 
 [node name="OutlineShape" type="Polygon2D" parent="Hotspots/GunSafe" unique_id=930269447]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(65, 1, 285, 1, 288, 183, 246, 201, -1, 203, 0, 26)
+polygon = PackedVector2Array(69, 6, 277, 6, 281, 179, 241, 196, 7, 197, 7, 30)
 
 [node name="SafePins" type="Node" parent="." unique_id=1610032624]
 script = ExtResource("13_h4mvv")
@@ -261,10 +262,10 @@ animations = Array[StringName]([&"sleeping"])
 show_when_on = [NodePath("../BackProps/Bed/BedAsleepBottom"), NodePath("../BackProps/Bed/BedAsleepTop")]
 hide_when_on = [NodePath("../BackProps/Bed/BedAwake")]
 
-[node name="ClosetToggle" type="Node" parent="." unique_id=765174460 node_paths=PackedStringArray("actor", "show_when_on", "hide_when_on")]
+[node name="ClosetToggle" type="Node" parent="." unique_id=765174460 node_paths=PackedStringArray("show_when_on", "hide_when_on")]
 script = ExtResource("35_tacht")
+parent_id = &"david"
 activities = Array[String](["opening_safe", "fight_gun"])
-actor = NodePath("../Actors/David")
 from_stage = 4
 show_when_on = [NodePath("../BackProps/Closet/ClosetDoorOpen")]
 hide_when_on = [NodePath("../BackProps/Closet/ClosetDoorClosed")]
