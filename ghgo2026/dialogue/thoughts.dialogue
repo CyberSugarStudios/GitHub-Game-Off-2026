@@ -55,7 +55,7 @@ David: Lee won't even walk past that photo if I'm in the hall. She blames me for
 => END
 
 ~ thoughts_david_stage1_hint3
-David: I wonder what Lee thinks when she looks at this now. [#thought]
+David: I wonder what Lee thinks when she looks at the painting. [#thought]
 => END
 
 ~ thoughts_leanne_pumpkin_photo_broken
@@ -131,7 +131,7 @@ Leanne: He's been so paranoid lately. It'd help if I was awake at night in case 
 => END
 
 ~ thoughts_after_hug_leanne
-Leanne: It still hurts. It will always hurt. But life doesn't stop. I have to move one day at a time. [#thought]
+Leanne: It still hurts. It will always hurt. But life doesn't stop. I have to move forward one day at a time. [#thought]
 => END
 
 ~ thoughts_after_hug_david

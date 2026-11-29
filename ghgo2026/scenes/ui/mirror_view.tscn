@@ -40,7 +40,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Creature" type="AnimatedSprite2D" parent="Root" unique_id=32354017]
-position = Vector2(940, 1362)
+position = Vector2(1019, 1381)
 scale = Vector2(4, 4)
 sprite_frames = ExtResource("3_4fkph")
 animation = &"idle"
