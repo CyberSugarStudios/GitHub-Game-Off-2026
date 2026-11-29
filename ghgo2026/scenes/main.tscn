@@ -68,6 +68,7 @@
 [ext_resource type="FontVariation" uid="uid://r2y7ofg1yun4" path="res://assets/fonts/josefin_semibold.tres" id="37_dnhof"]
 [ext_resource type="FontVariation" uid="uid://nbgtuufo4x15" path="res://assets/fonts/josefin_bold.tres" id="38_1v6qk"]
 [ext_resource type="PackedScene" uid="uid://bpyjxvjn83tjr" path="res://scenes/ui/diary_book.tscn" id="39_bjg73"]
+[ext_resource type="Texture2D" uid="uid://ckrq1thewvcp4" path="res://assets/sprites/rooms/lights/base_light_n.png" id="40_0tljd"]
 [ext_resource type="Material" uid="uid://dvftu1aox64i7" path="res://assets/materials/astral_filter_material.tres" id="40_ygd8o"]
 [ext_resource type="PackedScene" uid="uid://cvbp0nfglxkyt" path="res://scenes/ui/mp3_player.tscn" id="41_0loja"]
 [ext_resource type="Script" uid="uid://cneq7sco5safu" path="res://scripts/story/story_director.gd" id="41_5poiv"]
@@ -216,6 +217,8 @@ transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
 albedo_texture = ExtResource("34_673bd")
+normal_enabled = true
+normal_texture = ExtResource("40_0tljd")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1uevf"]
 transparency = 2
@@ -223,12 +226,14 @@ alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
 shading_mode = 0
 albedo_texture = ExtResource("35_akjxb")
+grow_amount = 0.262
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tc087"]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
 albedo_texture = ExtResource("36_vrx01")
+normal_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_53m36"]
 vertices = PackedVector3Array(-0.7293253, 1.5174143, -5.462395, -0.7293253, 1.5174143, -5.212395, -0.4793253, 1.5174143, -5.212395, 0.2706747, 1.5174143, -6.212395, -0.4793253, 1.5174143, 0.5376048, 0.2706747, 1.5174143, 0.5376048, -8.229325, 1.5174143, -6.212395, -8.229325, 1.5174143, -5.462395, -8.729325, 1.5174143, -4.462395, -8.729325, 1.5174143, 1.0376048, -1.2293253, 1.5174143, 1.0376048, -1.2293253, 1.5174143, -4.462395)
@@ -747,12 +752,12 @@ script = ExtResource("34_akjxb")
 
 [node name="HallLightOff" type="MeshInstance3D" parent="Hall/HallDecor/HallLight2" unique_id=258979794]
 transform = Transform3D(-9.703928e-09, 0, -0.325, 0, 0.325, 0, 0.222, 0, -1.4206201e-08, 0, 0, 0)
+visible = false
 mesh = SubResource("QuadMesh_scacj")
 surface_material_override/0 = SubResource("StandardMaterial3D_7rfo0")
 
 [node name="HallLightOn" type="MeshInstance3D" parent="Hall/HallDecor/HallLight2" unique_id=667499188]
 transform = Transform3D(-9.703928e-09, 0, -0.325, 0, 0.325, 0, 0.222, 0, -1.4206201e-08, 0, 0, 0)
-visible = false
 mesh = SubResource("QuadMesh_scacj")
 surface_material_override/0 = SubResource("StandardMaterial3D_1uevf")
 
