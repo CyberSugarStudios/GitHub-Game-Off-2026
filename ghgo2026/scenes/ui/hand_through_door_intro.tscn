@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://cbglrm0cpop85"]
 
 [ext_resource type="Script" uid="uid://d0ifl15wufxyp" path="res://scripts/ui/hand_through_door.gd" id="1_pydi4"]
-[ext_resource type="Texture2D" uid="uid://d4d5fnifsaw64" path="res://assets/textures/house/hall/hallway_1.webp" id="1_twpwp"]
-[ext_resource type="Texture2D" uid="uid://cxldrekaa0rha" path="res://assets/textures/house/doors/door_frame.webp" id="2_vgyvs"]
-[ext_resource type="Texture2D" uid="uid://bmybhllukh5yy" path="res://assets/textures/house/doors/door_1_int.webp" id="3_pydi4"]
+[ext_resource type="Texture2D" uid="uid://8y5fqpm663lk" path="res://assets/textures/house/hall/Door_closeup.webp" id="2_pusf6"]
 [ext_resource type="Texture2D" uid="uid://c0hjvsimhfoo2" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0000.png" id="5_ladsv"]
 [ext_resource type="Texture2D" uid="uid://dkvfs6i5w1p4x" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0001.png" id="6_0j4rp"]
 [ext_resource type="Texture2D" uid="uid://c55186ao432ct" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0002.png" id="7_btoxh"]
@@ -53,6 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://cmqfsyn706w53" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0046.png" id="51_p805n"]
 [ext_resource type="Texture2D" uid="uid://bwaacx2d860i" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0047.png" id="52_dby41"]
 [ext_resource type="Texture2D" uid="uid://bxobrvlcv61vk" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0048.png" id="53_bgr8y"]
+[ext_resource type="Texture2D" uid="uid://qk2y8twfjxw1" path="res://assets/textures/house/hall/handle.webp" id="54_07rd0"]
 [ext_resource type="Texture2D" uid="uid://dru8ontr6hwx3" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0049.png" id="54_urm0f"]
 [ext_resource type="Texture2D" uid="uid://b2go8sa4flhmo" path="res://assets/sprites/Animations/intro/Door-phase-alpha/frame0050.png" id="55_1p708"]
 
@@ -226,10 +225,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1474.0
-offset_top = 51.0
-offset_right = -1474.0
-offset_bottom = 51.0
+offset_right = -800.0
+offset_bottom = -450.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -239,50 +236,31 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -900.0
-offset_bottom = 202.93408
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_twpwp")
-expand_mode = 5
-stretch_mode = 6
-
-[node name="DoorFrame" type="TextureRect" parent="Root" unique_id=435319688]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -900.0
-offset_bottom = 202.93408
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_vgyvs")
-expand_mode = 5
-stretch_mode = 6
-
-[node name="Door" type="TextureRect" parent="Root" unique_id=2147266159]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -900.0
-offset_right = -8.0
-offset_bottom = 202.93408
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.0128016, 1)
-texture = ExtResource("3_pydi4")
-expand_mode = 5
-stretch_mode = 6
+texture = ExtResource("2_pusf6")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="Hand" type="AnimatedSprite2D" parent="Root" unique_id=1589596613]
-position = Vector2(1167, 330)
+position = Vector2(499.00003, 278)
 scale = Vector2(0.68, 0.68)
 sprite_frames = SubResource("SpriteFrames_53m36")
 frame = 50
 frame_progress = 1.0
+
+[node name="Handle" type="TextureRect" parent="Root" unique_id=996934718]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("54_07rd0")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="LetterboxTop" type="ColorRect" parent="." unique_id=958107815]
 custom_minimum_size = Vector2(0, 90)
@@ -294,11 +272,13 @@ color = Color(0, 0, 0, 1)
 
 [node name="LetterboxBottom" type="ColorRect" parent="." unique_id=139316615]
 custom_minimum_size = Vector2(0, 90)
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = -1
+anchor_top = 0.9
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 90.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true

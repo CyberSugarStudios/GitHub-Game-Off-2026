@@ -19,6 +19,7 @@ const KEY_PROMPT := preload("res://scenes/ui/key_prompt.tscn")
 @export var swipe_frames: int = 25
 @export var swipe_fps: float = 12.0
 @export var move_hint_seconds: float = 7.0
+@export var subtitle_fade: float = 0.25
 @export var reveal_scale: float = 2.5
 @export var reveal_hold: float = 1.0
 @export var reveal_fly: float = 0.7
@@ -64,6 +65,8 @@ var _breath_player: AudioStreamPlayer
 var _breath_astral := false
 var _move_hint: Control
 var _shift_hint: Control
+var _subtitle_key := ""
+var _subtitle_tween: Tween
 var _known_bars := 0
 var _memory_animations := 0
 
@@ -230,9 +233,13 @@ func _set_astral_strength(value: float) -> void:
 
 #region - SUBTITLES
 func _on_subtitle_changed(character: String, text: String, clarity: float, is_thought: bool) -> void:
-	subtitle.visible = text != ""
 	if text == "":
+		_subtitle_key = ""
+		_fade_subtitle(false)
 		return
+	if character + text != _subtitle_key:
+		_subtitle_key = character + text
+		_fade_subtitle(true)
 	var line := "%s: %s" % [character, _obscure(text, clarity).replace("[", "[lb]")]
 	var color: Color = SPEAKER_COLORS.get(character, Color.WHITE)
 	if is_thought:
@@ -240,6 +247,19 @@ func _on_subtitle_changed(character: String, text: String, clarity: float, is_th
 		color = color.lerp(Color.WHITE, 0.35)
 	subtitle.text = "[color=#%s]%s[/color]" % [color.to_html(false), line]
 	subtitle.modulate.a = lerpf(0.4, 1.0, clarity)
+
+func _fade_subtitle(shown: bool) -> void:
+	if _subtitle_tween:
+		_subtitle_tween.kill()
+	if shown:
+		subtitle.visible = true
+		subtitle.self_modulate.a = 0.0
+	elif not subtitle.visible:
+		return
+	_subtitle_tween = create_tween()
+	_subtitle_tween.tween_property(subtitle, "self_modulate:a", 1.0 if shown else 0.0, subtitle_fade)
+	if not shown:
+		_subtitle_tween.tween_callback(subtitle.hide)
 
 func _obscure(text: String, clarity: float) -> String:
 	if clarity >= 0.999:

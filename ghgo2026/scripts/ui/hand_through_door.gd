@@ -6,6 +6,7 @@ extends CanvasLayer
 
 @onready var root: Control = $Root
 @onready var hand: AnimatedSprite2D = $Root/Hand
+@onready var handle: TextureRect = $Root/Handle
 
 func play() -> void:
 	root.modulate.a = 0.0
@@ -17,6 +18,7 @@ func play() -> void:
 	await tween.finished
 	hand.play()
 	await hand.animation_finished
+	handle.visible = true
 	await get_tree().create_timer(hold_seconds).timeout
 	tween = create_tween()
 	tween.tween_property(root, "modulate:a", 0.0, fade_seconds)
