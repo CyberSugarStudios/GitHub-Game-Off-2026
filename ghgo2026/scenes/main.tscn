@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://dffnolbo2comu" path="res://assets/textures/house/wall_decor/emily_and_leanne_pumpkins.webp" id="12_yq6so"]
 [ext_resource type="Texture2D" uid="uid://cy365m571xhg4" path="res://assets/textures/house/wall_decor/emily_and_leanne_pumpkins_emission_map.webp" id="13_fv21b"]
 [ext_resource type="Script" uid="uid://ceqnyaxgcyvru" path="res://scripts/dialogue/conversation_player.gd" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://ckrsnd80xctjq" path="res://assets/models/light.glb" id="13_xmrkg"]
 [ext_resource type="Script" uid="uid://beya5d7p54iyv" path="res://scripts/day_night/day_night.gd" id="14_jkv2x"]
 [ext_resource type="Script" uid="uid://cyejh6mcmid73" path="res://scripts/interaction/astral_glow.gd" id="14_tel4y"]
 [ext_resource type="Script" uid="uid://0bqy0em324wk" path="res://scripts/hud_clock.gd" id="14_yc10j"]
@@ -331,14 +332,14 @@ astral_only_lights = [NodePath("../Hall/Lights/UnderTone"), NodePath("../Hall/Li
 
 [node name="Hall" parent="." unique_id=499633457 groups=["navigation_mesh_source_group"] instance=ExtResource("1_o5qli")]
 
-[node name="hall" parent="Hall" index="0" unique_id=137619233]
+[node name="hall" parent="Hall" index="0" unique_id=1690432032]
 transform = Transform3D(1, 0, 0, 0, 1.0365604, 0, 0, 0, 1, 0, -0.053405765, 0)
 material_override = ExtResource("4_y6deb")
 
-[node name="hallCeiling" parent="Hall" index="1" unique_id=1270299963]
+[node name="hallCeiling" parent="Hall" index="1" unique_id=1230881077]
 surface_material_override/0 = SubResource("StandardMaterial3D_c6pm6")
 
-[node name="hallFloor" parent="Hall" index="2" unique_id=1360151445]
+[node name="hallFloor" parent="Hall" index="2" unique_id=2039490390]
 surface_material_override/0 = SubResource("StandardMaterial3D_gcjdw")
 
 [node name="Lights" type="Node" parent="Hall" unique_id=1715504205]
@@ -444,6 +445,9 @@ animation = &"walk_side"
 stream = ExtResource("11_kf5aa")
 volume_db = -23.0
 in_room_db = -27.0
+
+[node name="light" parent="Hall/DavidHall" unique_id=426457947 instance=ExtResource("13_xmrkg")]
+transform = Transform3D(-0.14825071, 0.0015357855, -0.17794742, -0.0022556358, -0.30681446, 0, -0.21172398, 0.002193329, 0.12460012, 7.79, 1.928, 3.494)
 
 [node name="RoomEntrances" type="Node" parent="Hall" unique_id=1924097943]
 
