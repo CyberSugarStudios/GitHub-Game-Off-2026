@@ -9,6 +9,7 @@ const UI_THEME := preload("res://resources/interim_theme.tres")
 const ALLURA := preload("res://assets/fonts/Allura-Regular.ttf")
 const CLICK_SHEET := preload("res://assets/sprites/ui/clicking.webp")
 const SWIPE_SHEET := preload("res://assets/sprites/ui/swiping.webp")
+const SCROLL_SHEET := preload("res://assets/sprites/ui/scroll_icon.webp")
 const TEAL := Color(0.4392157, 0.6862745, 0.6392157)
 
 @export var next_scene: String = "res://scenes/ui/title_screen.tscn"
@@ -158,6 +159,12 @@ func _key(token: String) -> Control:
 			prompt.icon_sheet = CLICK_SHEET
 			prompt.icon_frames = 7
 			prompt.icon_fps = 4.5
+			prompt.icon_height = key_height * 1.3
+			prompt.show_prompt("", "")
+		"Scroll":
+			prompt.icon_sheet = SCROLL_SHEET
+			prompt.icon_frames = 2
+			prompt.icon_fps = 3.0
 			prompt.icon_height = key_height * 1.3
 			prompt.show_prompt("", "")
 		"Mouse":
