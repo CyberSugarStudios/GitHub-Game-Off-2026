@@ -68,6 +68,8 @@ var exit_locked := false:
 			_show_exit(not value)
 
 func _ready() -> void:
+	if not GameState.has_flag(StoryDirector.INTRO_DONE):
+		_hinted_rooms.clear()
 	room_ui.visible = false
 	fade_rect.color = Settings.fade_color()
 	fade_rect.color.a = 0.0

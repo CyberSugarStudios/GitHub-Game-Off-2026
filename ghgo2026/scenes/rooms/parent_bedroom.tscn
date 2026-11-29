@@ -90,8 +90,8 @@ texture = ExtResource("9_8mxea")
 position = Vector2(369, -22)
 
 [node name="BedHeadboard" type="Sprite2D" parent="BackProps/Bed" unique_id=1586086374]
-position = Vector2(2259, 708)
-scale = Vector2(0.5489844, 0.55706376)
+position = Vector2(2392.0002, 687)
+scale = Vector2(0.5351618, 0.55556166)
 texture = ExtResource("10_tacht")
 
 [node name="BedAwake" type="Sprite2D" parent="BackProps/Bed" unique_id=1323453936]
@@ -101,7 +101,7 @@ texture = ExtResource("11_7gdfw")
 
 [node name="BedAsleepBottom" type="Sprite2D" parent="BackProps/Bed" unique_id=568810055]
 visible = false
-position = Vector2(2013.9999, 677)
+position = Vector2(2626, 679)
 scale = Vector2(0.5390853, 0.52884614)
 texture = ExtResource("12_tnem0")
 
@@ -149,7 +149,7 @@ texture = ExtResource("19_j4y6t")
 z_index = 20
 
 [node name="Leanne" parent="Actors" unique_id=1712821977 instance=ExtResource("6_1y1r8")]
-position = Vector2(2442, 956)
+position = Vector2(1817, 1086)
 scale = Vector2(0.5, 0.5)
 frames = ExtResource("7_lgaq2")
 room_scale = 0.9
@@ -157,7 +157,7 @@ fallback_spot = &"reading_and_sleeping"
 hold_spot = &"beside_bed"
 
 [node name="David" parent="Actors" unique_id=2141659692 node_paths=PackedStringArray("spots") instance=ExtResource("6_1y1r8")]
-position = Vector2(476, 978)
+position = Vector2(463, 1069)
 scale = Vector2(0.5, 0.5)
 parent_id = &"david"
 spots = NodePath("../../RoomSpots")
@@ -175,7 +175,7 @@ facing = 1
 night_offset = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648 node_paths=PackedStringArray("approach")]
-position = Vector2(2323, 956)
+position = Vector2(2991, 943)
 script = ExtResource("7_jpf7g")
 facing = 1
 also_for = Array[StringName]([&"reading_and_then_sleeping", &"reading"])
@@ -186,7 +186,7 @@ night_offset = Vector2(-16, 114)
 approach = NodePath("../BesideBed")
 
 [node name="Sleeping" type="Marker2D" parent="RoomSpots" unique_id=1678017987 node_paths=PackedStringArray("approach")]
-position = Vector2(2307, 1070)
+position = Vector2(2975, 1057)
 script = ExtResource("7_jpf7g")
 facing = 1
 animation = &"sleeping"

@@ -18,7 +18,7 @@ const SELECT_VOLUME_DB := 8.0
 const DISABLED_COLOR := Color(0.45, 0.45, 0.45)
 const HOVER_FADE := 0.12
 #region - VARS
-@export var web_loading_text: String = "Loading may take a while..."
+@export_multiline var web_loading_text: String = "Initial loading may take up to 5 minutes... but we promise it's worth it.\nFor a faster experience, use the downloaded version."
 
 @onready var version_number_label = $VersionNumberLabel
 
@@ -150,14 +150,16 @@ func _make_load_bar() -> PillBar:
 		var note := Label.new()
 		note.text = web_loading_text
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.add_theme_font_size_override("font_size", 22)
 		note.anchor_left = 0.5
 		note.anchor_right = 0.5
 		note.anchor_top = 1.0
 		note.anchor_bottom = 1.0
-		note.offset_left = -300.0
-		note.offset_right = 300.0
-		note.offset_top = -140.0
+		note.offset_left = -460.0
+		note.offset_right = 460.0
+		note.offset_top = -200.0
 		note.offset_bottom = -104.0
 		add_child(note)
 	return bar
