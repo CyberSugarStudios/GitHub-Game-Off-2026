@@ -114,10 +114,12 @@ func _enter_game(pressed: BaseButton) -> void:
 	await _fade_out(false)
 	var scene := ResourceLoader.load_threaded_get(GAME_SCENE_PATH) as PackedScene
 	Playtest.mark_load("title faded")
-	if scene:
-		get_tree().change_scene_to_packed(scene)
-	else:
-		get_tree().change_scene_to_file(GAME_SCENE_PATH)
+	if scene == null:
+		scene = load(GAME_SCENE_PATH) as PackedScene
+	var game := scene.instantiate()
+	get_tree().root.add_child(game)
+	get_tree().current_scene = game
+	queue_free()
 
 func _fade_out(visual: bool = true) -> void:
 	if not visual:

@@ -47,10 +47,12 @@ var _last_pose_id: StringName
 var _room: Room
 var _steps: AudioStreamPlayer
 var _walked := 0.0
+var _leaving := false
 var _leanne_frames := preload("res://assets/sprites/Animations/frames/mom/leanne_frames.tres")
 var _david_frames := preload("res://assets/sprites/Animations/frames/dad/david_frames.tres")
 
 func _ready() -> void:
+	add_to_group("room_actors")
 	scale = Vector2.ONE * float(PARENT_SCALES.get(parent_id, scale.x)) * room_scale
 	GameClock.hour_changed.connect(func(_day: int, _hour: int) -> void:
 		if visible and not _walking:
@@ -101,7 +103,12 @@ func _refresh(walk_in: bool) -> void:
 	visible = GameState.get_parent_location(parent_id) == _room_id
 	if not visible:
 		_walking = false
+		_leaving = false
 		return
+	if _leaving:
+		if walk_in:
+			return
+		_leaving = false
 	var pose_id := _pose_spot_id(GameState.get_parent_activity(parent_id))
 	_target = _spot(pose_id, _spot(&"default", position))
 	_snap_after = false
@@ -146,6 +153,13 @@ func _process(delta: float) -> void:
 	var step := walk_speed * GameClock.world_speed * delta
 	if to_target.length() <= step:
 		position = _target
+		if _leaving:
+			_leaving = false
+			_walking = false
+			Events.parent_reached_door.emit(parent_id, _room_id)
+			if visible:
+				_refresh(true)
+			return
 		if _snap_after:
 			_snap_after = false
 			_target = _snap_target
@@ -247,7 +261,28 @@ func _animate(anim: StringName, flip: float) -> void:
 func is_walking() -> bool:
 	return _walking
 
+func walk_out(id: StringName, room_id: StringName) -> bool:
+	if id != parent_id or room_id != _room_id or not visible:
+		return false
+	if _leaving:
+		return true
+	if _spot_node(&"door") == null:
+		return false
+	var approach := _approach_for(_last_pose_id)
+	if approach:
+		position = (get_parent() as Node2D).to_local(approach.global_position)
+	_snap_after = false
+	_target = _spot(&"door", position)
+	if position.distance_to(_target) <= 1.0:
+		return false
+	_leaving = true
+	_walking = true
+	_walked = step_stride * 0.5
+	_place_doorway_base(&"")
+	return true
+
 func walk_to(spot_name: StringName) -> void:
+	_leaving = false
 	_snap_after = false
 	_target = _spot(spot_name, position)
 	_walking = position.distance_to(_target) > 1.0

@@ -28,6 +28,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_eb34j")
+web_loading_text = "Initial loading may take up to 5 minutes... but we promise it's worth it.
+For a faster experience, use the downloadable version."
 
 [node name="Background" type="VideoStreamPlayer" parent="." unique_id=2100998390]
 layout_mode = 1
