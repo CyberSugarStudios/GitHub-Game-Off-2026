@@ -10,7 +10,7 @@ Emily: Dad's usually home by now. [#thought]
 => END
 
 ~ intro_david_garage
-David: Come on... where did I put the...
+David: Come on... where did I put that?
 do wait(2.0)
 David: Of course it's that one.
 => END
