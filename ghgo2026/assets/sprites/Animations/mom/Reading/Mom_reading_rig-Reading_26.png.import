@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://y8qy2dkx7gwv"
-path="res://.godot/imported/Mom_reading_rig-Reading_26.png-c06fdc8459be5630d96668ba0e6c1050.ctex"
+path.bptc="res://.godot/imported/Mom_reading_rig-Reading_26.png-c06fdc8459be5630d96668ba0e6c1050.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/Animations/mom/Reading/Mom_reading_rig-Reading_26.png"
-dest_files=["res://.godot/imported/Mom_reading_rig-Reading_26.png-c06fdc8459be5630d96668ba0e6c1050.ctex"]
+dest_files=["res://.godot/imported/Mom_reading_rig-Reading_26.png-c06fdc8459be5630d96668ba0e6c1050.bptc.ctex"]
 
 [params]
 
-compress/mode=1
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -36,5 +37,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1

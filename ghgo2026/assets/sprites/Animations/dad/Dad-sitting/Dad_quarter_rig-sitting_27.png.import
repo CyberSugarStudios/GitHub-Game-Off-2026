@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1ttn87fkyawj"
-path="res://.godot/imported/Dad_quarter_rig-sitting_27.png-ed63d94c1fe5a5176caf51a7d1256dbc.ctex"
+path.bptc="res://.godot/imported/Dad_quarter_rig-sitting_27.png-ed63d94c1fe5a5176caf51a7d1256dbc.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/Animations/dad/Dad-sitting/Dad_quarter_rig-sitting_27.png"
-dest_files=["res://.godot/imported/Dad_quarter_rig-sitting_27.png-ed63d94c1fe5a5176caf51a7d1256dbc.ctex"]
+dest_files=["res://.godot/imported/Dad_quarter_rig-sitting_27.png-ed63d94c1fe5a5176caf51a7d1256dbc.bptc.ctex"]
 
 [params]
 
-compress/mode=1
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -36,5 +37,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1
