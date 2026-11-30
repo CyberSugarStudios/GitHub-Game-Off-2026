@@ -269,7 +269,6 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "CLOSE"
 select_volume_db = 6.0
-hover_volume_db = null
 
 [node name="CreditsLayout" type="MarginContainer" parent="CreditsMenu" unique_id=767803622]
 anchors_preset = 15
@@ -291,7 +290,8 @@ theme_override_constants/separation = 48
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
-text = "
+text = "[font_size=28][b]Made for the GitHub Game Off 2026[/b][/font_size]
+
 [font=res://assets/fonts/Allura-Regular.ttf][font_size=80][color=70afa3]Development Team[/color][/font_size][/font]
 [font_size=30]
 [center]
@@ -317,8 +317,16 @@ text = "
 [font=res://assets/fonts/Allura-Regular.ttf][font_size=80][color=70afa3]Playtesters[/color][/font_size][/font]
 [font_size=30]
 [b]Catherine Garrett[/b]
+[b]Charlotte Morris[/b]
+[b]David[/b]
+[b]Feylann[/b]
+[b]Hehbeh[/b]
 [b]MrDragorian[/b]
+[b]Pyrus[/b]
 [b]Robert Burchette[/b]
+[b]Sandra M.[/b]
+[b]Tristan Atkinson[/b]
+[b]unalivejay[/b]
 [/font_size]
 [font=res://assets/fonts/Allura-Regular.ttf][font_size=80][color=70afa3]Featured Music[/color][/font_size][/font]
 [font_size=30]
@@ -418,12 +426,10 @@ grow_vertical = 2
 layout_mode = 2
 text = "CONFIRM"
 select_volume_db = 6.0
-hover_volume_db = null
 
 [node name="CancelCloseButton" parent="ConfirmClosePopUp/ConfirmCloseBackground/ConfirmCloseButtons" unique_id=825685830 instance=ExtResource("6_cfe2f")]
 layout_mode = 2
 text = "CANCEL"
 select_volume_db = 6.0
-hover_volume_db = null
 
 [editable path="MP3Player"]
