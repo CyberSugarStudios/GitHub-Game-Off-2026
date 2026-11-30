@@ -24,6 +24,7 @@ const ACTORS_Z := 20
 @export var patch_lights_actors: bool = true
 @export_range(0.0, 1.0) var sill_min_fill: float = 0.25
 @export var sill_offset: float = 0.0
+@export_range(0.0, 1.0) var min_column_fill: float = 0.5
 
 @onready var sky: CanvasItem = get_node_or_null("Sky")
 @onready var window_light: PointLight2D = get_node_or_null("Light")
@@ -110,7 +111,7 @@ func _lit_columns(mask: Image, region: Rect2i) -> Array[Vector3i]:
 					top = y
 				bottom = y
 				count += 1
-		if count > 0:
+		if count > 0 and count >= (bottom - top + 1) * min_column_fill:
 			columns.append(Vector3i(x, top, bottom))
 			tallest = maxi(tallest, count)
 	return columns.filter(func(column: Vector3i) -> bool: return column.z - column.y + 1 >= tallest * 0.25)
