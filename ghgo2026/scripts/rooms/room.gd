@@ -13,6 +13,7 @@ const PLACEHOLDER_SHADER := preload("res://shaders/placeholder_prop.gdshader")
 
 @export_range(0.0, 1.0) var start_pan: float = 0.5
 @export var exits_to: StringName
+@export var room_size := Vector2(4096.0, 1152.0)
 
 @export_group("Lighting")
 @export var keep_dark: bool = false
@@ -25,9 +26,16 @@ var light_fill := Color(0.0, 0.0, 0.0, 0.0)
 var is_preview := false
 
 func _ready() -> void:
+	_fit_backgrounds()
 	_night_tint = CanvasModulate.new()
 	add_child(_night_tint)
 	_soften_placeholders()
+
+func _fit_backgrounds() -> void:
+	for node_name in ["Background", "AstralBackground"]:
+		var art := get_node_or_null(node_name) as Sprite2D
+		if art and art.texture:
+			art.scale = room_size / art.texture.get_size()
 
 func _soften_placeholders() -> void:
 	var prop_material := ShaderMaterial.new()
@@ -64,4 +72,4 @@ func get_tint() -> Color:
 	return _night_tint.color
 
 func get_room_size() -> Vector2:
-	return background.get_rect().size * background.scale
+	return room_size

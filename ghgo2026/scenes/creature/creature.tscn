@@ -13,6 +13,7 @@ script = ExtResource("1_irgav")
 looks = Dictionary[int, ExtResource("2_ewood")]({
 1: ExtResource("3_gbnpt")
 })
+download_looks = Dictionary[int, String]({})
 consume_sound = ExtResource("5_motif")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1113710896]
