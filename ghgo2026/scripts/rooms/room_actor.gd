@@ -113,11 +113,13 @@ func _refresh(walk_in: bool) -> void:
 	if not visible:
 		_walking = false
 		_leaving = false
+		modulate.a = 1.0
 		return
 	if _leaving:
 		if walk_in:
 			return
 		_leaving = false
+	modulate.a = 1.0
 	var pose_id := _pose_spot_id(GameState.get_parent_activity(parent_id))
 	_target = _spot(pose_id, _spot(&"default", position if was_here else _home))
 	_snap_after = false
@@ -185,6 +187,7 @@ func _process(delta: float) -> void:
 	position += to_target.normalized() * step
 	_count_step(step)
 	if _leaving and _exit_turned:
+		modulate.a = clampf(position.distance_to(_exit_point) / maxf(exit_lead, 1.0), 0.0, 1.0)
 		_animate(exit_animation, false)
 	else:
 		_animate(walk_animation, (to_target.x > 0.0) != side_faces_right)
@@ -292,11 +295,10 @@ func walk_out(id: StringName, room_id: StringName) -> bool:
 	if approach:
 		position = (get_parent() as Node2D).to_local(approach.global_position)
 	_snap_after = false
-	_exit_point = _spot(&"door", position)
-	if position.distance_to(_exit_point) <= 1.0:
-		return false
-	_exit_turned = absf(position.x - _exit_point.x) <= exit_lead
-	_target = _exit_point if _exit_turned else _exit_point - Vector2(0.0, exit_lead)
+	var door := _spot(&"door", position)
+	_exit_point = door + Vector2(0.0, exit_lead)
+	_exit_turned = position.distance_to(door) <= 1.0
+	_target = _exit_point if _exit_turned else door
 	_leaving = true
 	_walking = true
 	_walked = step_stride * 0.5

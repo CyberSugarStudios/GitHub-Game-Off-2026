@@ -76,7 +76,8 @@ func _on_conversation_finished(title: String) -> void:
 func _thought_cue(parent_id: StringName) -> String:
 	var general := "thoughts_%s" % parent_id
 	var asleep := "%s_night" % general
-	if _is_asleep(parent_id) and _has_cue(THOUGHTS, asleep):
+	var intoxicated := GameState.has_flag(StringName("%s_sedated" % parent_id))
+	if (intoxicated or _is_asleep(parent_id)) and _has_cue(THOUGHTS, asleep):
 		return asleep
 	var hugged := "thoughts_after_hug_%s" % parent_id
 	if GameState.has_flag(StringName("hugged_%s" % parent_id)) and _has_cue(THOUGHTS, hugged):
