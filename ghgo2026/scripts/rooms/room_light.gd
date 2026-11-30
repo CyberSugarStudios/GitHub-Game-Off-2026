@@ -112,7 +112,7 @@ func _update_loop(switched_on: bool, delta: float) -> void:
 		return
 	var inside := _room != null and not _room.is_preview and GameState.current_room == _room_id
 	var from_hall := _room != null and _room.is_preview and not GameState.is_in_room()
-	var wanted := switched_on and (inside or from_hall)
+	var wanted := switched_on and (inside or from_hall) and not MusicBoxView.showing
 	_loop.bus = Speaker.sfx_doorway_bus() if from_hall else &"SFX"
 	if wanted and not _loop.playing:
 		_loop.play(fmod(Time.get_ticks_msec() / 1000.0, on_loop.get_length()))

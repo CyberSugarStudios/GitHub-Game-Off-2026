@@ -152,19 +152,16 @@ position = Vector2(-677.2, 342.3)
 position = Vector2(182.2, 416.7)
 
 [node name="BeerCan1" type="Sprite2D" parent="BackProps/SideTable" unique_id=714885831]
-z_index = 1
 position = Vector2(-25.5, -179.8)
 scale = Vector2(0.822, 0.823)
 texture = ExtResource("7_b5xou")
 
 [node name="BeerCan2" type="Sprite2D" parent="BackProps/SideTable" unique_id=1156932208]
-z_index = 1
 position = Vector2(108.8, -178.6)
 scale = Vector2(0.951, 0.952)
 texture = ExtResource("7_b5xou")
 
 [node name="BeerCan3" type="Sprite2D" parent="BackProps/SideTable" unique_id=122941396]
-z_index = 1
 position = Vector2(257.2, -166.4)
 scale = Vector2(1.141, 1.143)
 texture = ExtResource("7_b5xou")
@@ -403,13 +400,17 @@ animation = &"sitting"
 night_animation = &"sleeping"
 night_offset = null
 seat = NodePath("../../BackProps/Recliner")
+actor_scale = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
-[node name="ArrivingHomeFinish" type="Marker2D" parent="RoomSpots" unique_id=459147660]
+[node name="ArrivingHomeFinish" type="Marker2D" parent="RoomSpots" unique_id=459147660 node_paths=PackedStringArray("enter_from")]
 position = Vector2(1928, 980)
 script = ExtResource("12_8llds")
 facing = 2
+also_for = Array[StringName]([&"arriving_home"])
 night_offset = null
+actor_scale = null
+enter_from = NodePath("../ArrivingHomeStart")
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
 [node name="ArrivingHomeStart" type="Marker2D" parent="RoomSpots" unique_id=1117142889]
@@ -417,11 +418,13 @@ position = Vector2(412, 1084)
 script = ExtResource("12_8llds")
 facing = 2
 night_offset = null
+actor_scale = null
 metadata/_custom_type_script = "uid://26eyobriow6j"
 
 [node name="Door" type="Marker2D" parent="RoomSpots" unique_id=309245028]
 position = Vector2(1921, 1137)
 script = ExtResource("12_8llds")
+actor_scale = null
 
 [node name="RoomDepth" type="Node2D" parent="." unique_id=845349053]
 script = ExtResource("12_a5o1a")

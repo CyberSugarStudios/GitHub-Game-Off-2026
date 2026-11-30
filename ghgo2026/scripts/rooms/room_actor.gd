@@ -32,6 +32,8 @@ const STEPS: Dictionary[StringName, AudioStream] = {
 @export var room_scale: float = 1.0
 @export var fallback_spot: StringName
 @export var hold_spot: StringName
+@export var exit_animation: StringName = &"walk_front"
+@export var exit_lead: float = 140.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var placeholder: CanvasItem = get_node_or_null("Placeholder")
@@ -48,12 +50,19 @@ var _room: Room
 var _steps: AudioStreamPlayer
 var _walked := 0.0
 var _leaving := false
+var _home := Vector2.ZERO
+var _base_scale := 1.0
+var _spot_scale := 1.0
+var _exit_point := Vector2.ZERO
+var _exit_turned := false
 var _leanne_frames := preload("res://assets/sprites/Animations/frames/mom/leanne_frames.tres")
 var _david_frames := preload("res://assets/sprites/Animations/frames/dad/david_frames.tres")
 
 func _ready() -> void:
 	add_to_group("room_actors")
-	scale = Vector2.ONE * float(PARENT_SCALES.get(parent_id, scale.x)) * room_scale
+	_home = position
+	_base_scale = float(PARENT_SCALES.get(parent_id, scale.x)) * room_scale
+	scale = Vector2.ONE * _base_scale
 	GameClock.hour_changed.connect(func(_day: int, _hour: int) -> void:
 		if visible and not _walking:
 			_stand())
@@ -110,7 +119,7 @@ func _refresh(walk_in: bool) -> void:
 			return
 		_leaving = false
 	var pose_id := _pose_spot_id(GameState.get_parent_activity(parent_id))
-	_target = _spot(pose_id, _spot(&"default", position))
+	_target = _spot(pose_id, _spot(&"default", position if was_here else _home))
 	_snap_after = false
 	var approach := _approach_for(pose_id)
 	var same_approach := approach != null and was_here and _approach_for(_last_pose_id) == approach
@@ -126,7 +135,7 @@ func _refresh(walk_in: bool) -> void:
 		_stand()
 		return
 	if not was_here:
-		position = _spot(&"door", position)
+		position = _entry_point(pose_id)
 	if approach and position.distance_to(_target) > 1.0:
 		_snap_target = _target
 		_snap_after = true
@@ -146,6 +155,7 @@ func _process(delta: float) -> void:
 			_refresh(false)
 		return
 	_pose_offset = Vector2.ZERO
+	_spot_scale = 1.0
 	if GameState.is_parent_held(parent_id):
 		_animate(idle_animation, sprite.flip_h)
 		return
@@ -154,6 +164,10 @@ func _process(delta: float) -> void:
 	if to_target.length() <= step:
 		position = _target
 		if _leaving:
+			if not _exit_turned:
+				_exit_turned = true
+				_target = _exit_point
+				return
 			_leaving = false
 			_walking = false
 			Events.parent_reached_door.emit(parent_id, _room_id)
@@ -170,7 +184,10 @@ func _process(delta: float) -> void:
 		return
 	position += to_target.normalized() * step
 	_count_step(step)
-	_animate(walk_animation, (to_target.x > 0.0) != side_faces_right)
+	if _leaving and _exit_turned:
+		_animate(exit_animation, false)
+	else:
+		_animate(walk_animation, (to_target.x > 0.0) != side_faces_right)
 
 func _count_step(distance: float) -> void:
 	_walked += distance
@@ -189,6 +206,8 @@ func _count_step(distance: float) -> void:
 func _stand() -> void:
 	var activity := _pose_spot_id(GameState.get_parent_activity(parent_id))
 	_shown_pose = _pose_key()
+	var pose_spot := _spot_node(activity)
+	_spot_scale = (pose_spot as RoomSpot).actor_scale if pose_spot is RoomSpot else 1.0
 	var anim := _spot_animation(activity)
 	if anim == &"" or frames == null or not frames.has_animation(anim):
 		anim = activity if frames and frames.has_animation(activity) else idle_animation
@@ -234,6 +253,7 @@ func _spot_animation(activity: StringName) -> StringName:
 	return (spot as RoomSpot).animation_now()
 
 func _animate(anim: StringName, flip: float) -> void:
+	scale = Vector2.ONE * _base_scale * _spot_scale
 	if frames == null:
 		return
 	if frames.has_animation(anim):
@@ -272,9 +292,11 @@ func walk_out(id: StringName, room_id: StringName) -> bool:
 	if approach:
 		position = (get_parent() as Node2D).to_local(approach.global_position)
 	_snap_after = false
-	_target = _spot(&"door", position)
-	if position.distance_to(_target) <= 1.0:
+	_exit_point = _spot(&"door", position)
+	if position.distance_to(_exit_point) <= 1.0:
 		return false
+	_exit_turned = absf(position.x - _exit_point.x) <= exit_lead
+	_target = _exit_point if _exit_turned else _exit_point - Vector2(0.0, exit_lead)
 	_leaving = true
 	_walking = true
 	_walked = step_stride * 0.5
@@ -323,6 +345,12 @@ func _night_offset(activity: StringName, anim: StringName) -> Vector2:
 	if spot is RoomSpot and anim == (spot as RoomSpot).night_animation:
 		return (spot as RoomSpot).night_offset
 	return Vector2.ZERO
+
+func _entry_point(pose_id: StringName) -> Vector2:
+	var spot := _spot_node(pose_id)
+	if spot is RoomSpot and (spot as RoomSpot).enter_from:
+		return (get_parent() as Node2D).to_local((spot as RoomSpot).enter_from.global_position)
+	return _spot(&"door", position)
 
 func _spot(spot_name: StringName, fallback: Vector2) -> Vector2:
 	var marker := _spot_node(spot_name)

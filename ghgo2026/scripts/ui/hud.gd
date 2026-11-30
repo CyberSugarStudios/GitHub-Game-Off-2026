@@ -123,6 +123,12 @@ func set_warmup(on: bool) -> void:
 	_warmup = on
 
 func _process(delta: float) -> void:
+	if is_instance_valid(_move_hint) and (GameState.is_in_room() or GameState.controls_locked):
+		var hint := _move_hint
+		_move_hint = null
+		var fade_out := hint.create_tween()
+		fade_out.tween_property(hint, "modulate:a", 0.0, 0.25)
+		fade_out.tween_callback(hint.queue_free)
 	var full := GameState.energy >= GameState.max_bars - 0.001
 	_full_for = _full_for + delta if full else 0.0
 	var want := 1.0 if (_warmup or GameState.in_astral or _full_for < full_fade_delay \

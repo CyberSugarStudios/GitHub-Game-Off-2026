@@ -13,6 +13,8 @@ enum Facing { EITHER, LEFT, RIGHT }
 @export var night_offset := Vector2.ZERO
 @export var approach: Node2D
 @export var seat: Node2D
+@export var actor_scale: float = 1.0
+@export var enter_from: Node2D
 
 func animation_now() -> StringName:
 	if night_animation != &"":

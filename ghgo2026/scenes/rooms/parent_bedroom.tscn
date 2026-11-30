@@ -152,7 +152,6 @@ z_index = 20
 position = Vector2(1817, 1086)
 scale = Vector2(0.5, 0.5)
 frames = ExtResource("7_lgaq2")
-room_scale = 0.9
 fallback_spot = &"reading_and_sleeping"
 hold_spot = &"beside_bed"
 
@@ -161,7 +160,6 @@ position = Vector2(463, 1069)
 scale = Vector2(0.5, 0.5)
 parent_id = &"david"
 spots = NodePath("../../RoomSpots")
-room_scale = 0.9
 
 [node name="FrontProps" type="Node2D" parent="." unique_id=373642652]
 z_index = 30
@@ -172,6 +170,7 @@ z_index = 30
 position = Vector2(780, 1073)
 script = ExtResource("7_jpf7g")
 facing = 1
+actor_scale = null
 
 [node name="ReadingAndSleeping" type="Marker2D" parent="RoomSpots" unique_id=334187648 node_paths=PackedStringArray("approach")]
 position = Vector2(2991, 943)
@@ -183,6 +182,7 @@ night_animation = &"sleeping"
 night_hours = Vector2(22, 6)
 night_offset = Vector2(-16, 114)
 approach = NodePath("../BesideBed")
+actor_scale = 0.9
 
 [node name="Sleeping" type="Marker2D" parent="RoomSpots" unique_id=1678017987 node_paths=PackedStringArray("approach")]
 position = Vector2(2975, 1057)
@@ -191,24 +191,29 @@ facing = 1
 animation = &"sleeping"
 night_hours = Vector2(22, 6)
 approach = NodePath("../BesideBed")
+actor_scale = 0.9
 
 [node name="FightGunDavid" type="Marker2D" parent="RoomSpots" unique_id=158532727]
 position = Vector2(846, 1071)
 script = ExtResource("7_jpf7g")
 facing = 2
+actor_scale = null
 
 [node name="FightGunLeanne" type="Marker2D" parent="RoomSpots" unique_id=951712411]
 position = Vector2(1452, 1082)
 script = ExtResource("7_jpf7g")
 facing = 1
+actor_scale = null
 
 [node name="BesideBed" type="Marker2D" parent="RoomSpots" unique_id=1615757114]
 position = Vector2(3371, 1185)
 script = ExtResource("7_jpf7g")
+actor_scale = null
 
 [node name="Door" type="Marker2D" parent="RoomSpots" unique_id=686384176]
 position = Vector2(1504, 1180)
 script = ExtResource("7_jpf7g")
+actor_scale = null
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1900794302]
 z_index = 40

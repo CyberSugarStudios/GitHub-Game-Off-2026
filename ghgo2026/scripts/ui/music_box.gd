@@ -20,6 +20,8 @@ const KEY_PROMPT := preload("res://scenes/ui/key_prompt.tscn")
 
 @onready var art: AnimatedSprite2D = $TextureRect
 
+static var showing := false
+
 var _lullaby: AudioStreamPlayer
 var _fade: Tween
 var _tick: AudioStreamPlayer
@@ -66,6 +68,7 @@ func open() -> void:
 	if visible:
 		return
 	visible = true
+	showing = true
 	_wound = 0.0
 	art.pause()
 	GameState.set_controls_locked(true)
@@ -75,6 +78,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	showing = false
 	_stop_winding()
 	_wound = 0.0
 	GameState.set_controls_locked(false)
@@ -161,5 +165,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
+	showing = false
 	if _lullaby and _lullaby.playing:
 		Music.duck(false, 0.0)

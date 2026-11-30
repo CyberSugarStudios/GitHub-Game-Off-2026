@@ -7,6 +7,7 @@ extends Node
 
 var _detours: Dictionary[StringName, Dictionary] = {}
 var _cleared: Dictionary[StringName, StringName] = {}
+var locked := false
 
 func _ready() -> void:
 	GameClock.minute_changed.connect(
@@ -23,6 +24,8 @@ func _ready() -> void:
 
 func send(parent_id: StringName, location: StringName, minutes: int, then: Array = [], \
 	activity: StringName = &"") -> void:
+		if locked:
+			return
 		_detours[parent_id] = {"location": location, "until": _now() + minutes, "then": then, \
 			"activity": activity}
 		_update()

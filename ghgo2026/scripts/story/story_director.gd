@@ -493,17 +493,17 @@ func _p3_try_night() -> bool:
 		GameState.add_near_miss()
 		return false
 	say_in_background("p3_david_wakes", PUZZLE_3)
-	await wait_room(&"")
-	await wait(p3_wake_delay)
-	household.get_hall_parent(DAD).speed_scale = p1_storm_pace
+	household.send(MOM, &"parent_bedroom", p3_safe_minutes, [], &"reading_and_sleeping")
 	household.send(DAD, &"parent_bedroom", p3_safe_minutes, [], &"opening_safe")
-	await wait_parent(DAD, &"parent_bedroom")
+	household.settle_everyone()
+	household.locked = true
 	await wait_room(&"parent_bedroom")
 	GameState.set_controls_locked(true)
 	await wait(p3_code_delay)
 	if _p3_medicated:
 		await say("p3_safe_alone", true, PUZZLE_3)
 		GameState.add_near_miss()
+		household.locked = false
 		household.send(DAD, &"living_room", 60)
 		return false
 	GameState.set_story_stage(4)
@@ -513,6 +513,7 @@ func _p3_try_night() -> bool:
 		GameState.keep_awake(MOM, p3_mom_awake_minutes)
 		Events.parents_staged.emit(MOM, &"fight_gun_leanne")
 	await say_fight("p3_safe_fight", PUZZLE_3)
+	household.locked = false
 	if mom_in_bed:
 		GameState.keep_awake(MOM, p3_mom_awake_minutes)
 		GameState.set_parent_activity(MOM, &"reading_and_sleeping")
@@ -655,6 +656,10 @@ func _on_any_story_event(id: StringName) -> void:
 			household.send(MOM, &"parent_bedroom", p2_change_minutes, [[&"garage", \
 				p2_laundry_minutes, &"laundry"]], &"changing")
 		&"david_checks_breaker":
+			if GameState.has_flag(&"david_sedated"):
+				if GameState.is_parent_asleep(DAD):
+					say_in_background("p3_david_passed_out", PUZZLE_3)
+				return
 			var breaker_cue := "p2_david_breaker_b" if _breaker_lines % 2 == 1 else "p2_david_breaker"
 			_breaker_lines += 1
 			say_in_background(breaker_cue if breaker_cue in PUZZLE_2.get_cues() else "p2_david_breaker", PUZZLE_2)
@@ -736,7 +741,7 @@ func stage_fight(leanne_mark: StringName, david_mark: StringName, player_spot: N
 	Events.parents_staged.emit(MOM, leanne_mark)
 	Events.parents_staged.emit(DAD, david_mark)
 	if player_spot:
-		await _move_player(player_spot)
+		await _move_player(player_spot, middle + Vector3.UP * FIGHT_EYE_HEIGHT)
 	player.face_toward(middle + Vector3.UP * FIGHT_EYE_HEIGHT, 0.6)
 	var mom := household.get_hall_parent(MOM)
 	var dad := household.get_hall_parent(DAD)
@@ -745,11 +750,13 @@ func stage_fight(leanne_mark: StringName, david_mark: StringName, player_spot: N
 		await get_tree().process_frame
 		waited += get_process_delta_time()
 
-func _move_player(spot: Node3D) -> void:
+func _move_player(spot: Node3D, look_point: Vector3) -> void:
 	var tween := create_tween()
 	tween.tween_property(fade, "color:a", 1.0, fight_move_fade)
 	await tween.finished
 	player.place_at(spot.global_transform)
+	player.face_toward(look_point, 0.0)
+	await get_tree().process_frame
 	tween = create_tween()
 	tween.tween_property(fade, "color:a", 0.0, fight_move_fade)
 	await tween.finished
